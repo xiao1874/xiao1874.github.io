@@ -1,0 +1,5 @@
+# Keep local planning docs and rejected drafts out of the public website repo
+prototypes/
+BLUEPRINT.md
+.DS_Store
+node_modules/

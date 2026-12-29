@@ -1,0 +1,2964 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="is-booting">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xiaoxiao® — 肖潇 · 个人数字档案</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <meta name="description" content="肖潇（Xiaoxiao）的长期个人数字档案：独立小项目、思考文章、书影音热爱与访客留言本。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Xiaoxiao® — 肖潇 · 个人数字档案" />
+  <meta property="og:description" content="这是我自己，而不是某公司的员工。记录我亲手做过的小东西、想过的事与热爱的生活切片。" />
+  <meta property="og:url" content="https://xiao1874.github.io/" />
+  <meta property="og:image" content="https://xiao1874.github.io/assets/covers/cover-independent-space.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg: #fff;
+      --ink: #1a1a1a;
+      --t2: #555;
+      --t3: #999;
+      --line: #e8e8e8;
+      --hl: #ffe28a;
+      --illo: #f9f0d8;
+      --ease: cubic-bezier(.19, 1, .22, 1);
+      --eye-x: 0px;
+      --eye-y: 0px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body, html { max-width: 100%; overflow-x: clip; }
+    body {
+      background: var(--bg);
+      min-width: 0;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
+    }
+    html.is-booting, html.is-booting body { overflow: hidden; }
+    img, svg { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    ::selection { background: var(--hl); color: var(--ink); }
+
+    /* =========================================
+       1. SITE LOADER (Exact Curtain Lift)
+       ========================================= */
+    .site-loader {
+      z-index: 9999;
+      background-color: var(--bg);
+      transition: transform .62s var(--ease), opacity .42s ease;
+      background-image: linear-gradient(#00000006 1px, #0000 0), linear-gradient(90deg, #00000006 1px, #0000 0);
+      background-size: 32px 32px;
+      place-items: center;
+      display: grid;
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+    }
+    .site-loader.is-exiting {
+      opacity: .96;
+      pointer-events: none;
+      transform: translateY(-100%);
+    }
+    .site-loader-inner {
+      flex-direction: column;
+      align-items: center;
+      display: flex;
+      transform: translateY(-1.5vh);
+    }
+    .site-loader-mark {
+      width: 88px;
+      height: 88px;
+      animation: loader-greet 1.55s var(--ease) infinite;
+      filter: drop-shadow(5px 6px #ffe28ab8);
+    }
+    .site-loader-track {
+      background: #ececec;
+      width: 76px;
+      height: 3px;
+      margin-top: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .site-loader-track i {
+      background: var(--hl);
+      transform-origin: 0;
+      animation: loader-progress 1.25s var(--ease) infinite;
+      position: absolute;
+      inset: 0;
+    }
+    @keyframes loader-greet {
+      0%, to { transform: translate(0) rotate(-2deg); }
+      52% { transform: translateY(-5px) rotate(2deg); }
+    }
+    @keyframes loader-progress {
+      0% { transform: translate(-100%) scaleX(.35); }
+      52% { transform: translate(4%) scaleX(.72); }
+      to { transform: translate(100%) scaleX(.35); }
+    }
+
+    /* =========================================
+       2. FULL-SCREEN ATMOSPHERE (Grid + Blobs + Progress)
+       ========================================= */
+    .bg-grid {
+      background-image: linear-gradient(#00000008 1px, #0000 0), linear-gradient(90deg, #00000008 1px, #0000 0);
+      background-size: 32px 32px;
+    }
+    .bg-fade, .bg-grid {
+      z-index: 0;
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+    }
+    .bg-fade {
+      background: radial-gradient(80% 50% at 50% -10%, #ffe28a33, #0000 70%);
+    }
+    .field {
+      z-index: 0;
+      pointer-events: none;
+      opacity: .16;
+      will-change: transform;
+      position: fixed;
+      inset: 0;
+      overflow: clip;
+    }
+    .blob {
+      background: radial-gradient(circle, #ffe28af5 0, #ffe28a94 45%, #ffe28a00 74%);
+      border-radius: 50%;
+      position: absolute;
+    }
+    .blob.b1 {
+      width: 40vmax;
+      height: 40vmax;
+      animation: float1 36s ease-in-out infinite alternate;
+      top: -12vmax;
+      left: -10vmax;
+    }
+    .blob.b2 {
+      width: 32vmax;
+      height: 32vmax;
+      animation: float2 44s ease-in-out infinite alternate;
+      top: 40vh;
+      right: -12vmax;
+    }
+    @keyframes float1 { 0% { transform: translate(0); } to { transform: translate(10vmax, 8vmax); } }
+    @keyframes float2 { 0% { transform: translate(0); } to { transform: translate(-8vmax, 10vmax); } }
+
+    .progress {
+      background: var(--line);
+      z-index: 10;
+      border-radius: 2px;
+      width: 2px;
+      height: 120px;
+      position: fixed;
+      top: 50%;
+      left: 28px;
+      transform: translateY(-50%);
+    }
+    .progress i {
+      background: var(--ink);
+      transform-origin: top;
+      border-radius: 2px;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: scaleY(0);
+    }
+    .progress > span {
+      color: var(--t3);
+      letter-spacing: .08em;
+      font: 500 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+      position: absolute;
+      bottom: -3px;
+      left: 11px;
+      transform: translateY(100%);
+    }
+    #progress-value {
+      perspective: 120px;
+      min-width: 3ch;
+      height: 1em;
+      overflow: hidden;
+    }
+    .progress-number {
+      transform-origin: 50% 100%;
+      display: block;
+    }
+
+    /* Custom Precision Cursor */
+    html.has-cursor-fx, html.has-cursor-fx * { cursor: none !important; }
+    .cursor-fx {
+      z-index: 99999;
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform;
+      transition: opacity .25s;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+    .cursor-fx.on { opacity: 1; }
+    .cursor-fx .cf-arrow {
+      filter: drop-shadow(0 1px 2px #00000040);
+      transform-origin: 4px 3px;
+      margin: -3px 0 0 -4px;
+      transition: opacity .2s cubic-bezier(.33, 1, .68, 1), transform .2s cubic-bezier(.33, 1, .68, 1);
+      display: block;
+    }
+    .cursor-fx .cf-arrow path {
+      fill: var(--ink);
+      stroke: #fff;
+      stroke-width: 2.2px;
+      stroke-linejoin: round;
+      paint-order: stroke;
+    }
+    .cursor-fx i {
+      background: var(--ink);
+      opacity: 0;
+      border-radius: 999px;
+      width: 10px;
+      height: 10px;
+      margin: -5px 0 0 -5px;
+      transition: opacity .2s cubic-bezier(.33, 1, .68, 1), transform .2s cubic-bezier(.33, 1, .68, 1), width .2s, height .2s, margin .2s, background-color .2s, border-color .2s;
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: scale(.4);
+      box-shadow: 0 1px 5px #00000038;
+    }
+    .cursor-fx.is-link .cf-arrow, .cursor-fx.is-text .cf-arrow { opacity: 0; transform: scale(.5); }
+    .cursor-fx.is-link i, .cursor-fx.is-text i { opacity: 1; transform: scale(1); }
+    .cursor-fx.is-link i {
+      border: 1.5px solid var(--ink);
+      width: 24px;
+      height: 24px;
+      box-shadow: none;
+      background: #ffe28a8c;
+      margin: -12px 0 0 -12px;
+    }
+    .cursor-fx.is-text i {
+      border-radius: 2px;
+      width: 2px;
+      height: 20px;
+      margin: -10px 0 0 -1px;
+    }
+
+    /* =========================================
+       3. CORE COLUMN & HEADER
+       ========================================= */
+    .col {
+      z-index: 2;
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 32px;
+      position: relative;
+      counter-reset: scard;
+    }
+    .col, .col > main, .col > main > section, .work-module { min-width: 0; }
+
+    .col > header {
+      letter-spacing: .12em;
+      color: var(--t2);
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 34px;
+      font-size: 14px;
+      display: flex;
+    }
+    .col > header .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .col > header .dot {
+      background: var(--hl);
+      border: 1.5px solid var(--ink);
+      border-radius: 50%;
+      width: 7px;
+      height: 7px;
+      margin-right: 10px;
+      animation: pulse 2.6s ease-in-out infinite;
+      display: inline-block;
+    }
+    @keyframes pulse { 50% { opacity: .45; } }
+
+    .header-links {
+      align-items: baseline;
+      gap: 24px;
+      min-width: 0;
+      display: flex;
+    }
+    .lang-switch {
+      display: inline-flex;
+      flex: none;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 14px;
+      letter-spacing: .04em;
+    }
+    .lang-switch button {
+      position: relative;
+      color: var(--t3);
+      transition: color .3s var(--ease);
+    }
+    .lang-switch button.active { color: var(--ink); }
+    .lang-switch button.active:after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -3px;
+      height: 3px;
+      background: var(--hl);
+      transform: rotate(-2deg);
+    }
+    .lang-switch button:hover { color: var(--ink); }
+
+    .col > header a {
+      color: var(--t2);
+      transition: color .5s var(--ease);
+      align-items: center;
+      gap: 7px;
+      display: inline-flex;
+    }
+    .col > header a:hover { color: var(--ink); }
+
+    /* =========================================
+       4. MONUMENTAL HERO & INTERACTIVE MASCOT
+       ========================================= */
+    .hero {
+      flex-direction: column;
+      justify-content: center;
+      min-height: 86vh;
+      display: flex;
+      position: relative;
+    }
+    .hero h1 {
+      letter-spacing: -.045em;
+      font-size: clamp(66px, 10.6vw, 126px);
+      font-weight: 700;
+      line-height: .94;
+      position: relative;
+    }
+    .hero h1 sup {
+      vertical-align: super;
+      font-size: .16em;
+      font-weight: 400;
+    }
+    .lmask {
+      margin-bottom: -.09em;
+      padding-bottom: .09em;
+      display: block;
+      overflow: hidden;
+    }
+    .lmask > span {
+      display: block;
+      transform: translateY(112%);
+    }
+    html:not(.is-booting) .lmask > span {
+      animation: lift 1.35s var(--ease) forwards;
+    }
+    html:not(.is-booting) .hero h1 .lmask:first-child > span { animation-delay: .05s; }
+    html:not(.is-booting) .hero h1 .lmask:nth-child(2) > span { animation-delay: .17s; }
+    html:not(.is-booting) .hero h1 .lmask:nth-child(3) > span { animation-delay: .29s; }
+    @keyframes lift { to { transform: translateY(0); } }
+
+    .hero .sub {
+      opacity: 0;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 20px;
+      margin-top: 40px;
+      display: flex;
+      transform: translateY(18px);
+    }
+    html:not(.is-booting) .hero .sub {
+      animation: fadeup 1.2s var(--ease) .58s forwards;
+    }
+    @keyframes fadeup { to { opacity: 1; transform: translateY(0); } }
+    .hero .zh { letter-spacing: .3em; font-size: 20px; font-weight: 500; }
+    .hero .en { letter-spacing: .14em; color: var(--t3); font-size: 14px; }
+    .hero .arrow {
+      letter-spacing: .3em;
+      color: var(--t3);
+      font-size: 14px;
+      opacity: 0;
+      position: absolute;
+      bottom: 5vh;
+      left: 0;
+    }
+    html:not(.is-booting) .hero .arrow {
+      animation: fadeup 1.1s var(--ease) .95s forwards;
+    }
+
+    .motion-permission {
+      z-index: 5;
+      border: 1px solid var(--line);
+      color: var(--t2);
+      letter-spacing: .08em;
+      transition: color .3s var(--ease), background-color .3s var(--ease), border-color .3s var(--ease);
+      background: #ffffffd1;
+      border-radius: 999px;
+      padding: 8px 13px;
+      font: 500 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+      position: absolute;
+      bottom: 5vh;
+      right: 0;
+    }
+    .motion-permission:hover {
+      color: var(--ink);
+      background: var(--hl);
+      border-color: var(--hl);
+    }
+
+    /* Hero Leaning Character + Warm Yellow Companion Puppy */
+    .hero-illo {
+      z-index: 1;
+      opacity: 0;
+      clip-path: inset(100% 0 0);
+      width: min(35vw, 318px);
+      display: block;
+      position: absolute;
+      bottom: -.85em;
+      left: calc(3.32em - min(5.5vw, 18px));
+      transform: translateY(12%);
+      user-select: none;
+    }
+    html:not(.is-booting) .hero-illo {
+      animation: hero-illo-enter 1.35s var(--ease) .18s forwards;
+    }
+    @keyframes hero-illo-enter {
+      to { opacity: 1; clip-path: inset(0); transform: translateY(0); }
+    }
+    .hero-mascot-motion {
+      aspect-ratio: 3 / 4;
+      width: 100%;
+      display: block;
+      position: relative;
+      cursor: pointer;
+    }
+    .hero-svg-stage {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 10px 18px #00000012);
+    }
+    .hero-person-group {
+      transform-origin: 120px 350px;
+      animation: person-breathe 5.4s ease-in-out infinite;
+    }
+    @keyframes person-breathe {
+      0%, to { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-2.5px) rotate(-.3deg); }
+    }
+
+    /* Eyes with Exact oiloil.org Tracking & Blinking */
+    .hero-eye {
+      aspect-ratio: 1;
+      z-index: 4;
+      border-radius: 50%;
+      width: 7.4%;
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .hero-eye.eye-left { top: 25.9%; left: 26.85%; }
+    .hero-eye.eye-right { top: 26.6%; left: 37.2%; }
+    .hero-eye i {
+      aspect-ratio: 1;
+      width: 34%;
+      transform: translate3d(calc(-50% + var(--eye-x)), calc(-50% + var(--eye-y)), 0);
+      border-radius: 50%;
+      animation: blink-pupil 5.6s infinite;
+      left: 50%;
+      background: var(--ink);
+      position: absolute;
+      top: 50%;
+    }
+    .hero-eye:after {
+      content: "";
+      opacity: 0;
+      border-radius: 2px;
+      height: 1.8px;
+      animation: blink-lid 5.6s infinite;
+      left: 16%;
+      right: 16%;
+      transform: scaleX(.4);
+      background: var(--ink);
+      position: absolute;
+      top: 50%;
+    }
+    @keyframes blink-pupil {
+      0%, 45%, 48%, to { opacity: 1; scale: 1; }
+      46%, 47% { opacity: 0; scale: 1 .08; }
+    }
+    @keyframes blink-lid {
+      0%, 45%, 48%, to { opacity: 0; transform: scaleX(.4); }
+      46%, 47% { opacity: 1; transform: scaleX(1); }
+    }
+
+    /* Companion Puppy Head Spring & Tail */
+    #dogHeadGroup { transform-origin: 222px 262px; }
+    #dogTail { transform-origin: 262px 320px; transition: transform .35s var(--ease); }
+    .hero-mascot-motion:hover #dogTail,
+    .hero-mascot-motion.happy #dogTail { animation: dogWag .55s ease-in-out infinite; }
+    @keyframes dogWag { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(15deg); } }
+
+    .hero-whisper {
+      position: absolute;
+      top: 2%;
+      right: -6%;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: .04em;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all .3s var(--ease);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+      z-index: 6;
+    }
+    .hero-whisper.show { opacity: 1; transform: translateY(0); }
+
+    /* =========================================
+       5. REVEAL, 3D ROLL BAND & GHOST REEL NUMBERS
+       ========================================= */
+    .rev {
+      opacity: 0;
+      transition: opacity 1.2s var(--ease), transform 1.2s var(--ease);
+      transform: translateY(28px);
+    }
+    .rev.on { opacity: 1; transform: translateY(0); }
+
+    .col > main > section { padding: 12vh 0; position: relative; }
+
+    .roll-band {
+      --roll-y: 0px;
+      --roll-angle: 0deg;
+      --roll-opacity: 1;
+      --roll-origin-y: 50%;
+      transform: perspective(900px) translate3d(0, var(--roll-y), 0) rotateX(var(--roll-angle));
+      transform-origin: 50% var(--roll-origin-y);
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      opacity: var(--roll-opacity);
+    }
+    .roll-band.is-scroll-active { will-change: transform, opacity; }
+
+    .card-hitbox { min-width: 0; position: relative; }
+    .card-hitbox > :is(.pcard, .scard, .service-card, .experience-card, .acard) {
+      height: 100%;
+      transform: translate3d(0, var(--card-hover-y, 0), 0);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .card-hitbox:hover > :is(.pcard, .scard, .service-card, .experience-card, .acard) {
+        --card-hover-y: -5px;
+      }
+    }
+
+    .ghost {
+      z-index: -1;
+      letter-spacing: -.04em;
+      color: #0000;
+      -webkit-text-stroke: 1px #0000001a;
+      user-select: none;
+      pointer-events: none;
+      font-size: clamp(120px, 22vw, 220px);
+      font-weight: 800;
+      line-height: 1;
+      position: absolute;
+      top: 5vh;
+      right: -.05em;
+    }
+    .reel-number { perspective: 700px; display: flex; }
+    .reel-digit { display: block; overflow: hidden; }
+    .reel-digit > span {
+      opacity: 0;
+      transform-origin: 50% 100%;
+      transition: transform 1.15s var(--ease), opacity .7s ease;
+      display: block;
+      transform: translateY(115%) rotateX(-42deg);
+    }
+    .reel-number.on .reel-digit > span { opacity: 1; transform: translate(0) rotateX(0); }
+    .reel-number .reel-digit:nth-child(2) > span { transition-delay: .1s; }
+
+    /* =========================================
+       6. GIANT DISPLAY TABS (Signature Yellow Sweep)
+       ========================================= */
+    .tabs {
+      z-index: 2;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      gap: 12px 42px;
+      width: 100%;
+      margin-bottom: 48px;
+      padding: 0 0 16px;
+      align-items: flex-end;
+      display: flex;
+      position: relative;
+    }
+    .tab {
+      letter-spacing: -.03em;
+      text-align: left;
+      white-space: nowrap;
+      color: #b8b8b8;
+      opacity: .76;
+      min-height: 1.16em;
+      transition: color .6s var(--ease), opacity .6s var(--ease), transform .6s var(--ease);
+      padding: 0 0 10px;
+      font-size: clamp(30px, 5.2vw, 48px);
+      font-weight: 700;
+      line-height: .96;
+      position: relative;
+    }
+    .tab:after {
+      content: "";
+      background: var(--hl);
+      transform-origin: 0;
+      width: 104%;
+      height: .32em;
+      transition: transform .8s var(--ease);
+      z-index: -1;
+      position: absolute;
+      bottom: 2px;
+      left: -2%;
+      transform: scaleX(0);
+    }
+    .tab.active { color: var(--ink); opacity: 1; }
+    .tab.active:after { transform: scaleX(1); }
+    .tab:not(.active):hover { color: #777; opacity: 1; transform: translateY(-2px); }
+    .tab.hidden-mod { display: none; }
+
+    .work-module { display: block; position: relative; }
+    .work-module[hidden] { display: none; }
+    .work-module.panel-enter { animation: panelin .85s var(--ease); }
+    @keyframes panelin { 0% { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+    .work-module .stagger { opacity: 0; animation: stagger-in .85s var(--ease) forwards; }
+    @keyframes stagger-in { to { opacity: 1; } }
+    .work-module .stagger:nth-child(1) { animation-delay: 50ms; }
+    .work-module .stagger:nth-child(2) { animation-delay: 130ms; }
+    .work-module .stagger:nth-child(3) { animation-delay: 210ms; }
+    .work-module .stagger:nth-child(4) { animation-delay: 290ms; }
+
+    /* =========================================
+       7. TAB 1: 造物 / PROJECTS (Alternating .pcard + Live Animated Mini-UI Demos)
+       ========================================= */
+    .plist { display: grid; gap: 18px; min-width: 0; }
+    .pcard {
+      border: 1px solid var(--line);
+      min-height: 306px;
+      transition: transform .45s var(--ease), box-shadow .7s var(--ease), border-color .7s var(--ease);
+      background: #fff;
+      border-radius: 20px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      align-items: center;
+      gap: 36px;
+      padding: 24px 28px;
+      position: relative;
+      overflow: visible;
+    }
+    .card-hitbox:is(:hover, :focus-within) > .pcard {
+      border-color: #d5d5d5;
+      box-shadow: 0 3px 6px #0000000a, 0 26px 48px -18px #0000002e;
+    }
+    .card-hitbox:nth-child(even) > .pcard { grid-template-columns: 1fr 1.15fr; }
+    .card-hitbox:nth-child(even) > .pcard .stage { order: 2; }
+    .card-hitbox:nth-child(even) > .pcard .pinfo { order: 1; }
+
+    .pnum {
+      z-index: 0;
+      letter-spacing: -.02em;
+      color: #0000;
+      -webkit-text-stroke: 1px #00000024;
+      user-select: none;
+      pointer-events: none;
+      transition: transform .9s var(--ease);
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1;
+      position: absolute;
+      bottom: 18px;
+      right: 22px;
+    }
+    .card-hitbox:nth-child(even) > .pcard .pnum { left: 26px; right: auto; }
+    .card-hitbox:is(:hover, :focus-within) > .pcard .pnum { transform: translateY(-6px); }
+
+    .pinfo { z-index: 1; min-width: 0; position: relative; padding-bottom: 26px; }
+    .pinfo-main { display: block; text-align: left; width: 100%; }
+    .ptitle { align-items: center; gap: 12px; margin-bottom: 12px; display: flex; }
+    .pbrand {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      flex: 0 0 40px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      background: var(--illo);
+      transition: transform .65s var(--ease);
+    }
+    .card-hitbox:is(:hover, :focus-within) > .pcard .pbrand { transform: rotate(-4deg) scale(1.06); }
+
+    .pinfo h3 {
+      letter-spacing: -.03em;
+      background-image: linear-gradient(var(--hl), var(--hl));
+      transition: background-size .6s var(--ease);
+      background-position: 0 68%;
+      background-repeat: no-repeat;
+      background-size: 0 42%;
+      font-size: clamp(28px, 4vw, 38px);
+      font-weight: 800;
+      display: inline-block;
+      line-height: 1.1;
+    }
+    .card-hitbox:is(:hover, :focus-within) > .pcard .pinfo h3 { background-size: 100% 42%; }
+    .pinfo p { color: var(--t2); font-size: 15px; line-height: 1.9; }
+    .pinfo .why-tag {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--t3);
+      line-height: 1.7;
+    }
+    .pinfo .why-tag strong { color: var(--ink); font-weight: 600; }
+    .pinfo .go {
+      color: var(--t3);
+      transition: color .5s var(--ease);
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      font-size: 14px;
+      display: flex;
+    }
+    .pinfo .go .arr { transition: transform .7s var(--ease); }
+    .card-hitbox:is(:hover, :focus-within) > .pcard .go { color: var(--ink); }
+    .card-hitbox:is(:hover, :focus-within) > .pcard .go .arr { transform: translateX(6px); }
+
+    /* Live Animated Mini-App UI Stages (Inspired by OilStudio / NotchNotes / OilFind) */
+    .stage {
+      z-index: 1;
+      aspect-ratio: 3 / 2;
+      width: 100%;
+      min-width: 0;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+    .pcard[data-demo-active="false"] .stage *,
+    .pcard[data-demo-active="false"] .stage *::before,
+    .pcard[data-demo-active="false"] .stage *::after { animation-play-state: paused !important; }
+
+    /* Mini Window 1: ClipNote Markdown Clipper */
+    .mini-win {
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(26, 26, 26, 0.12);
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, .05), 0 14px 32px -12px rgba(0, 0, 0, .16);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      font-size: 11px;
+    }
+    .mini-bar {
+      height: 28px;
+      padding: 0 10px;
+      background: #f7f7f6;
+      border-bottom: 1px solid #ececeb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      color: var(--t3);
+    }
+    .mini-dots { display: flex; gap: 5px; }
+    .mini-dots i { width: 7px; height: 7px; border-radius: 50%; background: #dcdcd9; display: block; }
+    .mini-dots i:first-child { background: #1a1a1a; }
+
+    .clip-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      padding: 12px;
+      gap: 10px;
+      position: relative;
+    }
+    .clip-article {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-right: 10px;
+      border-right: 1px dashed var(--line);
+    }
+    .clip-article .ln { height: 7px; border-radius: 4px; background: #ececeb; }
+    .clip-article .hl-text {
+      padding: 5px 7px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      line-height: 1.45;
+      color: var(--ink);
+      background: linear-gradient(var(--hl), var(--hl)) 0 0 / 0% 100% no-repeat #f7f7f6;
+      animation: clipHighlight 4.8s var(--ease) infinite;
+    }
+    @keyframes clipHighlight {
+      0%, 15% { background-size: 0% 100%; }
+      38%, 82% { background-size: 100% 100%; }
+      100% { background-size: 0% 100%; }
+    }
+    .clip-vault {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 9.5px;
+    }
+    .clip-vault-title { color: var(--t3); letter-spacing: .08em; }
+    .clip-md-row {
+      padding: 5px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #fafafa;
+      color: var(--t2);
+    }
+    .clip-md-new {
+      padding: 6px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--ink);
+      background: var(--hl);
+      color: var(--ink);
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(10px) scale(.94);
+      animation: clipDrop 4.8s var(--ease) infinite;
+    }
+    @keyframes clipDrop {
+      0%, 42% { opacity: 0; transform: translateY(10px) scale(.94); }
+      56%, 85% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-4px) scale(.98); }
+    }
+    .demo-cursor {
+      position: absolute;
+      width: 16px;
+      height: 19px;
+      z-index: 4;
+      pointer-events: none;
+      animation: cursorClip 4.8s var(--ease) infinite;
+    }
+    @keyframes cursorClip {
+      0% { transform: translate(26px, 94px); }
+      22% { transform: translate(74px, 58px); }
+      36% { transform: translate(118px, 60px) scale(.92); }
+      52% { transform: translate(210px, 76px); }
+      85% { transform: translate(210px, 76px); }
+      100% { transform: translate(26px, 94px); }
+    }
+
+    /* Mini Window 2: QuietTimer Notch Focus Demo */
+    .notch-win {
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(26, 26, 26, 0.12);
+      background: linear-gradient(180deg, #faf8f2 0%, #f1efe8 100%);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, .05), 0 14px 32px -12px rgba(0, 0, 0, .14);
+      position: relative;
+      overflow: hidden;
+    }
+    .notch-menubar {
+      height: 20px;
+      padding: 0 12px;
+      background: rgba(255, 255, 255, 0.86);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 9px;
+      color: var(--t3);
+    }
+    .notch-pill {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 214px;
+      background: #161616;
+      color: #fff;
+      border-radius: 0 0 18px 18px;
+      padding: 16px 18px 18px;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, .24);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: notchBreath 5.2s var(--ease) infinite;
+    }
+    @keyframes notchBreath {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(5px); }
+    }
+    .timer-ring-svg { width: 74px; height: 74px; }
+    .timer-arc {
+      stroke-dasharray: 188;
+      stroke-dashoffset: 48;
+      animation: timerSweep 5.2s linear infinite;
+    }
+    @keyframes timerSweep {
+      0% { stroke-dashoffset: 170; }
+      75% { stroke-dashoffset: 28; }
+      100% { stroke-dashoffset: 170; }
+    }
+    .notch-label {
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, .75);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .notch-label i { width: 6px; height: 6px; border-radius: 50%; background: var(--hl); display: inline-block; }
+
+    /* Mini Window 3: IdeaSeed Spotlight Search Demo */
+    .find-win {
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(26, 26, 26, 0.12);
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, .05), 0 14px 32px -12px rgba(0, 0, 0, .15);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .find-search {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .find-typed {
+      display: inline-block;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 2px solid var(--ink);
+      width: 0;
+      animation: typeIdea 4.6s steps(6, end) infinite;
+    }
+    @keyframes typeIdea {
+      0%, 10% { width: 0; }
+      35%, 84% { width: 7.5ch; }
+      100% { width: 0; }
+    }
+    .find-kbd {
+      margin-left: auto;
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 9.5px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--illo);
+      color: var(--ink);
+    }
+    .find-results {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 11px;
+    }
+    .find-row {
+      padding: 7px 10px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid transparent;
+      color: var(--t2);
+    }
+    .find-row.hit {
+      background: var(--illo);
+      border-color: var(--hl);
+      color: var(--ink);
+      font-weight: 600;
+      animation: rowPulse 4.6s var(--ease) infinite;
+    }
+    @keyframes rowPulse {
+      0%, 34% { opacity: .45; transform: translateX(0); }
+      48%, 85% { opacity: 1; transform: translateX(3px); }
+      100% { opacity: .45; transform: translateX(0); }
+    }
+    .find-row code { font-family: ui-monospace, Menlo, monospace; font-size: 9.5px; color: var(--t3); }
+
+    /* =========================================
+       8. TAB 2: 热爱 / SHELF (Exact oiloil.org .scard 2-Col Grid)
+       ========================================= */
+    .sgroup { margin-bottom: 56px; }
+    .sgroup:last-of-type { margin-bottom: 0; }
+    .glabel {
+      letter-spacing: .24em;
+      color: var(--t2);
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+      font-size: 14px;
+      display: flex;
+    }
+    .glabel:after { content: ""; background: var(--line); flex: 1; height: 1px; }
+    .glabel .gcount { color: var(--t3); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+
+    .sgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 26px; min-width: 0; display: grid; }
+    .scard {
+      color: inherit;
+      border: 1px solid var(--line);
+      min-height: 316px;
+      transition: transform .45s var(--ease), box-shadow .7s var(--ease), border-color .7s var(--ease);
+      background: #fff;
+      border-radius: 18px;
+      padding: 24px 24px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
+      position: relative;
+      overflow: visible;
+      text-align: left;
+      width: 100%;
+    }
+    .card-spotlight {
+      z-index: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle 170px at var(--spot-x, 50%) var(--spot-y, 50%), #ffe28a42, #ffe28a14 42%, transparent 74%);
+      transition: opacity .45s var(--ease);
+      display: block;
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .card-hitbox:hover > .scard .card-spotlight,
+      .card-hitbox:hover > .experience-card .card-spotlight,
+      .card-hitbox:hover > .service-card .card-spotlight { opacity: 1; }
+    }
+    .card-hitbox:is(:hover, :focus-within) > .scard {
+      border-color: #d5d5d5;
+      box-shadow: 0 3px 6px #0000000a, 0 26px 48px -18px #0000002e;
+    }
+    .scard:after {
+      counter-increment: scard;
+      content: counter(scard, decimal-leading-zero);
+      z-index: 2;
+      pointer-events: none;
+      letter-spacing: -.02em;
+      color: #0000;
+      -webkit-text-stroke: 1px #00000024;
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1;
+      position: absolute;
+      bottom: 12px;
+      left: 20px;
+    }
+    .card-hitbox:nth-child(even) > .scard:after { left: auto; right: 24px; }
+
+    .scard .stext { z-index: 4; position: relative; }
+    .scard .shead { z-index: 2; align-items: flex-start; gap: 10px; display: flex; position: relative; }
+    .scard .sname {
+      letter-spacing: -.05em;
+      background-image: linear-gradient(var(--hl), var(--hl));
+      transition: background-size .6s var(--ease);
+      background-position: 0 72%;
+      background-repeat: no-repeat;
+      background-size: 0 38%;
+      font-size: clamp(26px, 3.2vw, 36px);
+      font-weight: 900;
+      line-height: 1.04;
+    }
+    .card-hitbox:is(:hover, :focus-within) > .scard .sname { background-size: 100% 42%; }
+    .scard .sopen {
+      border: 1px solid var(--line);
+      width: 28px;
+      height: 28px;
+      color: var(--t2);
+      transition: transform .6s var(--ease), background-color .5s var(--ease), border-color .5s var(--ease);
+      border-radius: 50%;
+      flex: none;
+      justify-content: center;
+      align-items: center;
+      margin-left: auto;
+      font-size: 15px;
+      display: inline-flex;
+      background: #fff;
+    }
+    .card-hitbox:is(:hover, :focus-within) > .scard .sopen {
+      background: var(--hl);
+      border-color: var(--hl);
+      color: var(--ink);
+      transform: translate(2px, -2px);
+    }
+    .scard .sdesc {
+      letter-spacing: .04em;
+      color: #666;
+      margin-top: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+    .scard .sillo {
+      z-index: 3;
+      pointer-events: none;
+      position: absolute;
+      inset: 42% 0 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .scard .sillo:before {
+      content: "";
+      z-index: 1;
+      background-image: radial-gradient(#0000001f 1.2px, #0000 0);
+      background-size: 8px 8px;
+      width: 56px;
+      height: 56px;
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+    }
+    .scard .sillo svg {
+      width: 156px;
+      height: 156px;
+      z-index: 2;
+      filter: drop-shadow(0 12px 18px #00000016);
+      transform: translateY(10px) rotate(1.5deg);
+      transition: transform .8s var(--ease) 40ms, filter .8s var(--ease) 40ms;
+    }
+    .card-hitbox:is(:hover, :focus-within) > .scard .sillo svg {
+      filter: drop-shadow(0 22px 26px #00000024);
+      transform: translateY(-4px) scale(1.06) rotate(0deg);
+    }
+
+    /* =========================================
+       9. TAB 3: 文章 / WRITING (Exact 2-Col .acard + Full Reader)
+       ========================================= */
+    .alist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; min-width: 0; display: grid; }
+    .acard {
+      border: 1px solid var(--line);
+      min-width: 0;
+      color: inherit;
+      transition: transform .45s var(--ease), box-shadow .7s var(--ease), border-color .7s var(--ease);
+      background: #fff;
+      border-radius: 18px;
+      flex-direction: column;
+      display: flex;
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+      width: 100%;
+    }
+    .card-hitbox:is(:hover, :focus-within) > .acard {
+      border-color: #d5d5d5;
+      box-shadow: 0 3px 6px #0000000a, 0 26px 48px -18px #0000002e;
+    }
+    .acard-cover {
+      aspect-ratio: 16 / 9;
+      background: var(--illo);
+      border-bottom: 1px solid var(--line);
+      display: block;
+      overflow: hidden;
+    }
+    .acard-cover img {
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      transition: transform .8s var(--ease);
+    }
+    .card-hitbox:is(:hover, :focus-within) > .acard .acard-cover img { transform: scale(1.045); }
+    .acard-info { flex-direction: column; gap: 8px; padding: 18px 22px 22px; display: flex; }
+    .acard-date { color: var(--t3); letter-spacing: .08em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    .acard-title {
+      letter-spacing: -.01em;
+      background-image: linear-gradient(var(--hl), var(--hl));
+      width: fit-content;
+      max-width: 100%;
+      transition: background-size .6s var(--ease);
+      background-position: 0 72%;
+      background-repeat: no-repeat;
+      background-size: 0 40%;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+    .card-hitbox:is(:hover, :focus-within) > .acard .acard-title { background-size: 100% 40%; }
+    .acard-excerpt {
+      color: var(--t2);
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      font-size: 14px;
+      line-height: 1.7;
+      display: -webkit-box;
+      overflow: hidden;
+    }
+
+    /* =========================================
+       10. TAB 4: 关于我 / ME & TIMELINE (Exact .me-panel)
+       ========================================= */
+    .me-intro { border-bottom: 1px solid var(--line); padding: 10px 0 64px; }
+    .me-kicker {
+      letter-spacing: .18em;
+      color: var(--t3);
+      margin-bottom: 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      display: block;
+    }
+    .me-summary p {
+      letter-spacing: .07em;
+      color: #5f5f5f;
+      max-width: 34em;
+      font-size: 19px;
+      font-weight: 400;
+      line-height: 2.1;
+    }
+    .me-summary p + p { margin-top: 16px; }
+    .me-summary mark {
+      background: linear-gradient(transparent 55%, var(--hl) 55%, var(--hl) 92%, transparent 92%);
+      color: var(--ink);
+      padding: 0 3px;
+    }
+    .me-tags { flex-wrap: wrap; gap: 8px; margin-top: 24px; display: flex; }
+    .me-tags span {
+      border: 1px solid var(--line);
+      letter-spacing: .04em;
+      color: var(--t2);
+      background: #ffffffc4;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+    }
+
+    .experience { margin-top: 64px; }
+    .me-section-head {
+      letter-spacing: .16em;
+      color: var(--t3);
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 24px;
+      font-size: 12px;
+      display: flex;
+    }
+    .me-section-head span:first-child { color: var(--ink); font-weight: 650; }
+    .experience-list { grid-template-columns: 1fr; gap: 22px; display: grid; }
+    .experience-card {
+      border: 1px solid var(--line);
+      min-width: 0;
+      min-height: 226px;
+      transition: transform .45s var(--ease), box-shadow .7s var(--ease), border-color .7s var(--ease);
+      background: #fff;
+      border-radius: 18px;
+      grid-template-columns: minmax(0, 1.15fr) minmax(200px, .85fr);
+      align-items: center;
+      padding: 20px 32px;
+      display: grid;
+      position: relative;
+      overflow: visible;
+    }
+    .card-hitbox:is(:hover, :focus-within) > .experience-card {
+      border-color: #d5d5d5;
+      box-shadow: 0 3px 6px #0000000a, 0 26px 48px -18px #0000002e;
+    }
+    .experience-no {
+      z-index: 2;
+      letter-spacing: -.02em;
+      color: #0000;
+      -webkit-text-stroke: 1px #00000024;
+      transition: transform .8s var(--ease);
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1;
+      position: absolute;
+      bottom: 16px;
+      left: 28px;
+    }
+    .card-hitbox:is(:hover, :focus-within) > .experience-card .experience-no { transform: translateY(-5px); }
+    .experience-copy { z-index: 2; min-width: 0; padding: 6px 24px 36px 0; position: relative; }
+    .experience-status {
+      letter-spacing: .18em;
+      color: var(--t3);
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 8px;
+      font-size: 11px;
+      display: flex;
+    }
+    .experience-status i {
+      background: var(--hl);
+      border: 1px solid var(--ink);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    .experience-copy h3 {
+      letter-spacing: -.045em;
+      background-image: linear-gradient(var(--hl), var(--hl));
+      transition: background-size .6s var(--ease);
+      background-position: 0 72%;
+      background-repeat: no-repeat;
+      background-size: 0 36%;
+      font-size: clamp(26px, 3.4vw, 38px);
+      font-weight: 900;
+      line-height: 1.05;
+      display: inline;
+    }
+    .card-hitbox:is(:hover, :focus-within) > .experience-card .experience-copy h3 { background-size: 100% 42%; }
+    .experience-copy p { max-width: 520px; color: var(--t2); margin-top: 12px; font-size: 15px; line-height: 1.78; }
+    .experience-art {
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: transform .75s var(--ease);
+    }
+    .experience-art svg { width: 170px; height: 150px; filter: drop-shadow(0 12px 18px #00000012); }
+    .card-hitbox:is(:hover, :focus-within) > .experience-card .experience-art { transform: translate(6px, -4px) scale(1.06); }
+    .experience-arrow {
+      z-index: 4;
+      border: 1px solid var(--line);
+      width: 28px;
+      height: 28px;
+      color: var(--ink);
+      transition: transform .6s var(--ease), background-color .5s var(--ease), border-color .5s var(--ease);
+      border-radius: 50%;
+      justify-content: center;
+      align-items: center;
+      font-size: 14px;
+      display: flex;
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      background: #fff;
+    }
+    .card-hitbox:is(:hover, :focus-within) > .experience-card .experience-arrow {
+      background: var(--hl);
+      border-color: var(--hl);
+      transform: translate(2px, -2px);
+    }
+
+    /* =========================================
+       11. TAB 5: 留言 / GUESTBOOK (Bold oiloil Service Card Style, Non-Profit)
+       ========================================= */
+    .service-list { display: grid; gap: 22px; }
+    .service-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(180px, .85fr);
+      align-items: center;
+      min-height: 240px;
+      padding: 28px 32px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: #fff;
+      text-align: left;
+      width: 100%;
+      transition: transform .45s var(--ease), box-shadow .7s var(--ease), border-color .7s var(--ease);
+    }
+    .card-hitbox:is(:hover, :focus-within) > .service-card {
+      border-color: #d5d5d5;
+      box-shadow: 0 3px 6px #0000000a, 0 26px 48px -18px #0000002e;
+    }
+    .srv-copy { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: flex-start; padding: 0 18px 34px 0; }
+    .srv-eyebrow { margin-bottom: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; letter-spacing: .14em; color: var(--t3); }
+    .srv-title {
+      display: inline;
+      font-size: clamp(32px, 4.6vw, 48px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -.05em;
+      background-image: linear-gradient(var(--hl), var(--hl));
+      background-position: 0 76%;
+      background-repeat: no-repeat;
+      background-size: 0 34%;
+      transition: background-size .7s var(--ease);
+    }
+    .card-hitbox:is(:hover, :focus-within) > .service-card .srv-title { background-size: 100% 40%; }
+    .srv-summary { max-width: 24em; margin-top: 14px; font-size: 16px; font-weight: 500; line-height: 1.65; color: #666; }
+    .srv-meta {
+      margin-top: 16px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .86);
+      font-size: 11.5px;
+      letter-spacing: .06em;
+      color: var(--t2);
+    }
+    .srv-open {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 4;
+      display: flex;
+      width: 31px;
+      height: 31px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: #fff;
+      font-size: 15px;
+      transition: transform .6s var(--ease), background-color .5s var(--ease), border-color .5s var(--ease);
+    }
+    .card-hitbox:is(:hover, :focus-within) > .service-card .srv-open {
+      border-color: var(--hl);
+      background: var(--hl);
+      transform: translate(2px, -2px);
+    }
+    .srv-pill {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #f5f5f4;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--t3);
+    }
+
+    /* Inline Guestbook Preview Feed */
+    .gb-feed {
+      margin-top: 26px;
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+    }
+    .gb-inline-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .gb-in {
+      flex: 1;
+      min-width: 150px;
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color .25s;
+    }
+    .gb-in:focus { border-color: var(--ink); }
+    .gb-submit {
+      padding: 11px 20px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background .3s var(--ease), color .3s var(--ease);
+    }
+    .gb-submit:hover { background: var(--hl); color: var(--ink); }
+    .gb-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .gb-note {
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 14px;
+      color: var(--t2);
+      line-height: 1.7;
+    }
+    .gb-note-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: var(--t3);
+    }
+    .gb-note-top strong { color: var(--ink); font-family: inherit; }
+
+    /* =========================================
+       12. CONTACT SECTION & FOOTER (Exact oiloil.org)
+       ========================================= */
+    .label {
+      letter-spacing: .4em;
+      color: var(--t3);
+      text-transform: uppercase;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 48px;
+      font-size: 14px;
+      font-weight: 400;
+      display: flex;
+    }
+    .label:before { content: ""; background: var(--ink); width: 28px; height: 1px; }
+
+    .contact { position: relative; }
+    .wordmark {
+      z-index: -1;
+      letter-spacing: -.05em;
+      color: #0000;
+      -webkit-text-stroke: 1px #00000014;
+      user-select: none;
+      pointer-events: none;
+      font-size: clamp(104px, 18vw, 198px);
+      font-weight: 800;
+      line-height: .82;
+      position: absolute;
+      bottom: -.14em;
+      right: -.03em;
+    }
+    .socials { border-top: 1px solid var(--line); min-width: 0; }
+    .social {
+      width: 100%;
+      text-align: left;
+      min-width: 0;
+      color: inherit;
+      border-bottom: 1px solid var(--line);
+      transition: padding-left .7s var(--ease);
+      grid-template-columns: 36px 28px minmax(120px, .45fr) minmax(0, 1fr) 20px;
+      align-items: center;
+      gap: 16px;
+      padding: 26px 4px;
+      display: grid;
+    }
+    .social:hover { padding-left: 22px; }
+    .social .s-ico {
+      border: 1px solid var(--line);
+      width: 36px;
+      height: 36px;
+      color: var(--ink);
+      background: #fff;
+      transition: background .5s var(--ease), border-color .5s var(--ease), transform .6s var(--ease);
+      border-radius: 11px;
+      flex: none;
+      justify-content: center;
+      align-items: center;
+      display: inline-flex;
+    }
+    .social .s-ico svg { fill: currentColor; width: 17px; height: 17px; }
+    .social:hover .s-ico { background: var(--hl); border-color: var(--hl); transform: rotate(-6deg) scale(1.07); }
+    .social .s-idx { color: var(--t3); letter-spacing: .08em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    .social .s-name {
+      letter-spacing: -.02em;
+      background-image: linear-gradient(var(--hl), var(--hl));
+      transition: background-size .6s var(--ease);
+      background-position: 0 68%;
+      background-repeat: no-repeat;
+      background-size: 0 42%;
+      font-size: clamp(22px, 3.2vw, 28px);
+      font-weight: 800;
+      width: fit-content;
+    }
+    .social:hover .s-name { background-size: 100% 42%; }
+    .social .s-val {
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+      color: var(--t3);
+      transition: color .5s var(--ease);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      overflow: hidden;
+    }
+    .social .s-arr, .social:hover .s-val { color: var(--ink); }
+    .social .s-arr { opacity: 0; transition: opacity .5s var(--ease), transform .7s var(--ease); font-size: 20px; transform: translate(-8px); }
+    .social:hover .s-arr { opacity: 1; transform: translate(0); }
+
+    .col > footer {
+      letter-spacing: .2em;
+      color: var(--t3);
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12vh 0 48px;
+      font-size: 14px;
+      display: flex;
+    }
+
+    /* =========================================
+       13. DIALOG & FULL ARTICLE READER (Exact oiloil.org Style)
+       ========================================= */
+    .dialog-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: none;
+      place-items: center;
+      padding: 24px;
+      background: rgba(20, 20, 20, .34);
+      backdrop-filter: blur(8px);
+    }
+    .dialog-backdrop.open { display: grid; }
+    .dialog-box {
+      display: flex;
+      width: min(820px, 100%);
+      max-height: calc(100dvh - 48px);
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, .12);
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, .24);
+      animation: panelin .45s var(--ease) both;
+    }
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      letter-spacing: .12em;
+      color: var(--t3);
+    }
+    .dialog-close {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      font-size: 20px;
+      color: var(--ink);
+      background: #fff;
+      transition: background .3s;
+    }
+    .dialog-close:hover { background: var(--hl); border-color: var(--hl); }
+    .dialog-scroll {
+      padding: 28px 32px 34px;
+      overflow-y: auto;
+    }
+
+    .article-meta { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+    .article-date { color: var(--t3); letter-spacing: .12em; font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+    .article-copy {
+      border: 1px solid var(--line);
+      color: var(--t2);
+      background: #ffffffc2;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font: 500 12px/1.3 ui-monospace, Menlo, monospace;
+      transition: all .25s var(--ease);
+    }
+    .article-copy:hover { color: var(--ink); background: var(--hl); border-color: var(--hl); }
+    .article-title { letter-spacing: -.02em; margin-bottom: 24px; font-size: clamp(26px, 4.4vw, 38px); font-weight: 800; line-height: 1.25; }
+    .article-cover { border: 1px solid var(--line); border-radius: 16px; margin-bottom: 28px; overflow: hidden; background: var(--illo); }
+    .article-cover img { width: 100%; height: auto; }
+    .article-body { font-size: 16px; line-height: 2; color: #333; }
+    .article-body p { margin-bottom: 1.35em; }
+    .article-body h2 {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 2em 0 .9em;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .article-body h2:before { content: ""; background: var(--hl); border-radius: 2px; width: 22px; height: 3px; flex: none; }
+    .article-body blockquote {
+      border-left: 3px solid var(--hl);
+      background: var(--illo);
+      border-radius: 0 12px 12px 0;
+      margin: 1.5em 0;
+      padding: 14px 18px;
+      color: var(--ink);
+    }
+
+    /* Module Switch Popover */
+    .mod-pop {
+      position: fixed;
+      bottom: 84px;
+      right: 28px;
+      z-index: 60;
+      width: 248px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, .12);
+      display: none;
+    }
+    .mod-pop.open { display: block; animation: panelin .28s var(--ease); }
+    .mod-pop h4 { font-size: 13.5px; font-weight: 700; margin-bottom: 4px; }
+    .mod-pop p { font-size: 11.5px; color: var(--t3); margin-bottom: 10px; }
+    .mod-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; font-size: 13.5px; color: var(--t2); }
+    .mod-row input { accent-color: var(--ink); width: 15px; height: 15px; cursor: pointer; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--ink);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all .25s var(--ease);
+      z-index: 10050;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* =========================================
+       14. MOBILE RESPONSIVE (Exact oiloil.org Breakpoint 760px)
+       ========================================= */
+    @media (max-width: 760px) {
+      .progress { display: none; }
+      .field { transform: none !important; }
+      .blob { animation: none !important; }
+      .col { padding: 0 20px; }
+      .col > header { padding-top: 22px; font-size: 12px; letter-spacing: .06em; gap: 10px; }
+      .header-links { gap: 10px; flex-shrink: 1; }
+      .header-links a { font-size: 11px; letter-spacing: 0; gap: 4px; white-space: nowrap; }
+      .header-links a span { max-width: 118px; overflow: hidden; text-overflow: ellipsis; }
+      .lang-switch { gap: 8px; font-size: 12px; }
+      .hero { min-height: 76svh; }
+      .hero h1 { font-size: clamp(46px, 13.6vw, 72px); }
+      .hero .sub { gap: 10px; margin-top: 28px; max-width: 62%; }
+      .hero .zh { font-size: 17px; }
+      .hero .en { font-size: 11px; letter-spacing: .08em; line-height: 1.5; }
+      .hero .arrow { font-size: 12px; bottom: 3vh; }
+      .motion-permission { bottom: 3vh; }
+      .hero-illo { width: min(44vw, 174px); left: auto; right: -4px; bottom: -.42em; }
+      .col > main > section { padding: 8vh 0; }
+      .tabs { gap: 12px 22px; margin-bottom: 32px; }
+      .tab { font-size: clamp(24px, 7.2vw, 32px); padding-bottom: 7px; }
+      .pcard, .card-hitbox:nth-child(even) > .pcard { grid-template-columns: 1fr; gap: 20px; padding: 18px 16px 24px; min-height: 0; }
+      .card-hitbox:nth-child(even) > .pcard .stage { order: 0; }
+      .sgrid, .alist, .gb-notes { grid-template-columns: 1fr; gap: 20px; }
+      .experience-card, .service-card { grid-template-columns: 1fr; padding: 20px; min-height: 0; }
+      .social { grid-template-columns: 32px minmax(max-content, .45fr) minmax(0, 1fr) 18px; gap: 10px; padding: 18px 0; }
+      .social .s-idx { display: none; }
+      .social .s-name { font-size: 18px; }
+      .social .s-val { font-size: 11px; white-space: normal; }
+      .social .s-arr { opacity: 1; transform: none; }
+      .wordmark { font-size: clamp(78px, 24vw, 132px); }
+      .dialog-scroll { padding: 20px; }
+    }
+    @media (hover: none) {
+      .social:hover { padding-left: 0; }
+      .card-spotlight { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lmask > span, .hero .sub, .hero .arrow, .hero-illo, .rev, .reel-digit > span, .work-module .stagger {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+        animation: none !important;
+      }
+      .site-loader { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. Curtain Site Loader -->
+  <div class="site-loader" id="siteLoader" role="status" aria-live="polite">
+    <div class="site-loader-inner">
+      <svg class="site-loader-mark" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <defs>
+          <pattern id="loadHT" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <circle cx="1.8" cy="1.8" r="0.8" fill="#1a1a1a" fill-opacity="0.22"/>
+          </pattern>
+        </defs>
+        <circle cx="60" cy="60" r="42" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="3.6"/>
+        <path d="M23 48 C18 72 34 98 58 102 C36 96 28 74 30 46 Z" fill="url(#loadHT)"/>
+        <!-- Hair tuft -->
+        <path d="M56 19 C60 10 66 9 69 12 M63 19 C69 12 75 13 77 17 M69 21 C76 17 80 20 81 23" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/>
+        <!-- Glasses -->
+        <circle cx="44" cy="61" r="15" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="3"/>
+        <circle cx="77" cy="63" r="15" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="3"/>
+        <path d="M59 61 Q61 58 63 62" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="19" y1="56" x2="29" y2="59" stroke="#1a1a1a" stroke-width="2.6"/>
+        <line x1="92" y1="64" x2="101" y2="66" stroke="#1a1a1a" stroke-width="2.6"/>
+        <!-- Pupils & smile -->
+        <circle cx="45" cy="61" r="4.2" fill="#1a1a1a"/>
+        <circle cx="77" cy="63" r="4.2" fill="#1a1a1a"/>
+        <path d="M53 81 Q60 87 68 81" stroke="#1a1a1a" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>
+      <div class="site-loader-track" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+
+  <!-- 2. Full-Viewport Ambient Background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-fade" aria-hidden="true"></div>
+  <div class="field" id="blobField" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+  </div>
+
+  <!-- 3. Left Edge Reading Progress Bar -->
+  <div class="progress" aria-hidden="true">
+    <i id="bar"></i>
+    <span id="progress-value"><span class="progress-number" id="progressNum">00</span></span>
+  </div>
+
+  <!-- 4. Custom Interactive Cursor -->
+  <div class="cursor-fx" id="cursorFx" aria-hidden="true">
+    <svg class="cf-arrow" width="18" height="22" viewBox="0 0 20 24">
+      <path d="M2 2 17 13 10 14 7 21Z"></path>
+    </svg>
+    <i></i>
+  </div>
+
+  <!-- 5. Main Editorial Column -->
+  <div class="col">
+    <header>
+      <span class="brand-mark"><span class="dot"></span><span data-i18n="brand">XIAOXIAO®</span></span>
+      <div class="header-links">
+        <nav class="lang-switch" aria-label="语言切换">
+          <button type="button" class="active" data-lang="zh">中</button>
+          <button type="button" data-lang="en">EN</button>
+        </nav>
+        <a href="https://github.com/xiao1874" target="_blank" rel="noopener noreferrer">
+          <svg class="header-github-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12Z"></path>
+          </svg>
+          <span>github.com/xiao1874</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- Monumental Hero -->
+      <div class="hero" id="heroSection">
+        <h1>
+          <span class="lmask"><span>Xiaoxiao<sup>®</sup></span></span>
+          <span class="lmask"><span>makes</span></span>
+          <span class="lmask"><span>things.</span></span>
+
+          <!-- Interactive Leaning Character + Warm Butter-Yellow Companion Puppy -->
+          <span class="hero-illo" id="heroIllo" aria-hidden="true">
+            <span class="hero-mascot-motion" id="mascotBox" title="点点看">
+              <span class="hero-whisper" id="heroWhisper">这是我自己，而不是某公司的员工。</span>
+              <svg class="hero-svg-stage" viewBox="0 0 300 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <pattern id="inkHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                    <circle cx="1.6" cy="1.6" r="0.78" fill="#1a1a1a" fill-opacity="0.22"/>
+                  </pattern>
+                </defs>
+
+                <!-- Minimalist Hand-Inked Character (Leaning, Waving, Halftone Edge) -->
+                <g class="hero-person-group">
+                  <!-- Crossed Casual Legs -->
+                  <path d="M98 232 C102 276 116 310 144 352" stroke="#1a1a1a" stroke-width="3.2" stroke-linecap="round"/>
+                  <path d="M126 232 C128 276 122 316 110 364" stroke="#1a1a1a" stroke-width="3.2" stroke-linecap="round"/>
+                  <!-- Shoes -->
+                  <ellipse cx="102" cy="370" rx="14" ry="7.5" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="3"/>
+                  <ellipse cx="150" cy="356" rx="8" ry="15" transform="rotate(14 150 356)" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="3"/>
+
+                  <!-- Right Arm Hanging -->
+                  <path d="M128 176 L142 222" stroke="#1a1a1a" stroke-width="3.2" stroke-linecap="round"/>
+                  <path d="M142 222 C146 226 146 236 141 238 C136 239 135 230 137 224" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="2.8"/>
+
+                  <!-- Waving Left Arm -->
+                  <path d="M68 158 C46 164 36 154 34 134" stroke="#1a1a1a" stroke-width="3.2" stroke-linecap="round"/>
+                  <path d="M34 134 C30 120 35 108 40 110 C44 112 43 126 39 136" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="2.8" stroke-linejoin="round"/>
+
+                  <!-- Minimalist Tee Shirt with Halftone Left Shading -->
+                  <path d="M68 148 L96 144 L122 146 L142 178 L128 184 L142 234 L84 238 L78 174 L62 174 Z" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="3.2" stroke-linejoin="round"/>
+                  <path d="M68 148 L78 174 L84 238 L95 237 L88 170 L78 148 Z" fill="url(#inkHatch)"/>
+                  <path d="M88 145 Q100 155 113 146" stroke="#1a1a1a" stroke-width="2.6" fill="none"/>
+
+                  <!-- Neck -->
+                  <line x1="99" y1="133" x2="100" y2="145" stroke="#1a1a1a" stroke-width="3.2" stroke-linecap="round"/>
+
+                  <!-- Head + Hair Tuft + Round Glasses (Eyes Overlaid via Live CSS) -->
+                  <circle cx="98" cy="100" r="35" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="3.4"/>
+                  <path d="M67 84 C60 105 72 130 96 135 C76 128 69 107 72 82 Z" fill="url(#inkHatch)"/>
+                  <!-- Playful Hair Tufts -->
+                  <path d="M98 65 C102 56 108 55 111 58 M104 66 C110 59 116 60 118 64 M109 68 C116 65 120 68 121 71" stroke="#1a1a1a" stroke-width="2.8" stroke-linecap="round"/>
+                  <!-- Brows -->
+                  <path d="M77 86 Q82 83 87 86" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M107 89 Q112 86 117 89" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
+                  <!-- Glasses Frames -->
+                  <circle cx="80.5" cy="103" r="12.5" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="2.6"/>
+                  <circle cx="111.5" cy="106" r="12.5" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="2.6"/>
+                  <path d="M93 103.5 Q96 101 99 105" stroke="#1a1a1a" stroke-width="2.4" stroke-linecap="round"/>
+                  <line x1="63" y1="98" x2="68" y2="100.5" stroke="#1a1a1a" stroke-width="2.4"/>
+                  <line x1="124" y1="107" x2="132" y2="109" stroke="#1a1a1a" stroke-width="2.4"/>
+                  <!-- Gentle Smile -->
+                  <path d="M90 120 Q97 125 104 120" stroke="#1a1a1a" stroke-width="2.4" stroke-linecap="round"/>
+                </g>
+
+                <!-- Warm Butter-Yellow Companion Puppy (Spring-Damped Cursor Head Turn) -->
+                <g id="dogBodyGroup">
+                  <!-- Soft Shadow -->
+                  <ellipse cx="222" cy="368" rx="44" ry="8" fill="#1a1a1a" fill-opacity="0.08"/>
+                  <!-- Wagging Tail -->
+                  <path id="dogTail" d="M258 326 C276 318 282 296 270 286 C264 282 260 294 264 304" fill="#FFE28A" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Sitting Body -->
+                  <path d="M192 364 C188 324 196 296 222 296 C248 296 260 322 256 364 Z" fill="#FFE28A" stroke="#1a1a1a" stroke-width="3.2" stroke-linejoin="round"/>
+                  <!-- Cream Belly Chest -->
+                  <path d="M206 364 C205 336 212 318 222 318 C232 318 238 336 236 364 Z" fill="#FFFDF6"/>
+                  <!-- Front Paws -->
+                  <path d="M206 332 L206 364 M236 332 L236 364" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round"/>
+                  <ellipse cx="204" cy="364" rx="9" ry="5.5" fill="#FFFDF6" stroke="#1a1a1a" stroke-width="2.8"/>
+                  <ellipse cx="238" cy="364" rx="9" ry="5.5" fill="#FFFDF6" stroke="#1a1a1a" stroke-width="2.8"/>
+
+                  <!-- Spring-Turning Puppy Head -->
+                  <g id="dogHeadGroup">
+                    <!-- Floppy/Perky Shiba Ears -->
+                    <path d="M194 252 L188 224 L212 240 Z" fill="#FFE28A" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M250 252 L256 224 L232 240 Z" fill="#FFE28A" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"/>
+                    <!-- Head -->
+                    <ellipse cx="222" cy="272" rx="34" ry="30" fill="#FFE28A" stroke="#1a1a1a" stroke-width="3.2"/>
+                    <!-- Cream Cheek Mask -->
+                    <path d="M193 276 C198 292 212 299 222 299 C232 299 246 292 251 276 C242 272 232 272 222 274 C212 272 202 272 193 276 Z" fill="#FFFDF6"/>
+                    <!-- Puppy Face (Subtle Parallax with Cursor) -->
+                    <g id="dogFaceShift">
+                      <circle cx="209" cy="266" r="3.4" fill="#1a1a1a"/>
+                      <circle cx="235" cy="266" r="3.4" fill="#1a1a1a"/>
+                      <circle cx="210.2" cy="264.8" r="1.1" fill="#fff"/>
+                      <circle cx="236.2" cy="264.8" r="1.1" fill="#fff"/>
+                      <!-- Cute Nose & Smile -->
+                      <ellipse cx="222" cy="276" rx="4.5" ry="3.2" fill="#1a1a1a"/>
+                      <path d="M216 283 Q222 288 228 283" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                    </g>
+                  </g>
+                </g>
+              </svg>
+              <!-- Live CSS Eye Overlays (Exact oiloil.org Tracking & Blinking) -->
+              <span class="hero-eye eye-left"><i></i></span>
+              <span class="hero-eye eye-right"><i></i></span>
+            </span>
+          </span>
+        </h1>
+
+        <div class="sub">
+          <span class="zh" data-i18n="zhName">肖 潇</span>
+          <span class="en" data-i18n="enRole">INDIE DEVELOPER / BUILDER</span>
+        </div>
+        <div class="arrow" data-i18n="scrollHint">↓ 往下滑</div>
+        <button class="motion-permission" type="button" id="modToggleBtn">板块亮灯</button>
+      </div>
+
+      <!-- =====================================
+           MAIN WORKS SHELL (Section 01)
+           ===================================== -->
+      <section class="works-shell" id="worksShell">
+        <div class="ghost reel-number" aria-hidden="true">
+          <span class="reel-digit"><span>0</span></span>
+          <span class="reel-digit"><span>1</span></span>
+        </div>
+
+        <div class="tabs rev" role="tablist" aria-label="内容分类">
+          <button id="work-tab-products" class="tab active" type="button" role="tab" data-tab="products" aria-selected="true" data-i18n="tab1">造物</button>
+          <button id="work-tab-shelf" class="tab" type="button" role="tab" data-tab="shelf" aria-selected="false" data-i18n="tab2">热爱</button>
+          <button id="work-tab-articles" class="tab" type="button" role="tab" data-tab="articles" aria-selected="false" data-i18n="tab3">文章</button>
+          <button id="work-tab-me" class="tab" type="button" role="tab" data-tab="me" aria-selected="false" data-i18n="tab4">关于我</button>
+          <button id="work-tab-guestbook" class="tab" type="button" role="tab" data-tab="guestbook" aria-selected="false" data-i18n="tab5">留言</button>
+        </div>
+
+        <!-- TAB 1: 造物 / PROJECTS (Live Animated Mini-UI Demos) -->
+        <div class="work-module plist panel-enter" id="panel-products" role="tabpanel">
+          <!-- Project 01 -->
+          <div class="card-hitbox card-roll-hitbox stagger">
+            <div class="pcard" data-demo-active="true">
+              <span class="pnum" aria-hidden="true">01</span>
+              <div class="stage">
+                <div class="mini-win">
+                  <div class="mini-bar">
+                    <span class="mini-dots"><i></i><i></i><i></i></span>
+                    <span>ClipNote · Local Markdown</span>
+                    <span>⌘⇧S</span>
+                  </div>
+                  <div class="clip-body">
+                    <div class="clip-article">
+                      <div class="ln" style="width: 72%;"></div>
+                      <div class="hl-text">“把打动自己的句子，落盘成十年后也能直接打开的纯文本。”</div>
+                      <div class="ln" style="width: 88%;"></div>
+                      <div class="ln" style="width: 56%;"></div>
+                    </div>
+                    <div class="clip-vault">
+                      <span class="clip-vault-title">VAULT / 2026</span>
+                      <div class="clip-md-row">11-notes.md</div>
+                      <div class="clip-md-row">12-ideas.md</div>
+                      <div class="clip-md-new">✓ 12-29.md 已存</div>
+                    </div>
+                    <svg class="demo-cursor" viewBox="0 0 20 24">
+                      <path d="M2 2 17 13 10 14 7 21Z" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <div class="pinfo">
+                <button class="pinfo-main" type="button" onclick="openProjectDialog('p1')">
+                  <div class="ptitle">
+                    <span class="pbrand" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <rect x="4" y="4" width="16" height="16" rx="4" stroke="#1a1a1a" stroke-width="2"/>
+                        <line x1="8" y1="10" x2="16" y2="10" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
+                        <line x1="8" y1="14.5" x2="13" y2="14.5" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                    <h3>ClipNote</h3>
+                  </div>
+                  <p>零云端绑定的极简网页剪藏小工具，一键把灵感和摘录保存为干净的本地 Markdown 文件。</p>
+                  <p class="why-tag"><strong>为什么做它：</strong>不想把记忆锁在封闭 App 里，纯文本十年后用记事本也能读。</p>
+                  <span class="go">了解 ClipNote <span class="arr">→</span></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 02 (Alternating Layout: Info Left, Stage Right) -->
+          <div class="card-hitbox card-roll-hitbox stagger">
+            <div class="pcard" data-demo-active="true">
+              <span class="pnum" aria-hidden="true">02</span>
+              <div class="stage">
+                <div class="notch-win">
+                  <div class="notch-menubar">
+                    <span> QuietTimer</span>
+                    <span>2026-12-29 · 专注中</span>
+                  </div>
+                  <div class="notch-pill">
+                    <svg class="timer-ring-svg" viewBox="0 0 74 74">
+                      <circle cx="37" cy="37" r="30" stroke="rgba(255,255,255,0.14)" stroke-width="3.5" fill="none"/>
+                      <circle class="timer-arc" cx="37" cy="37" r="30" stroke="#ffe28a" stroke-width="3.5" stroke-linecap="round" fill="none" transform="rotate(-90 37 37)"/>
+                      <text x="37" y="41" text-anchor="middle" fill="#fff" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">24:56</text>
+                    </svg>
+                    <div class="notch-label"><i></i><span>安静呼吸 · 不打卡不焦虑</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="pinfo">
+                <button class="pinfo-main" type="button" onclick="openProjectDialog('p2')">
+                  <div class="ptitle">
+                    <span class="pbrand" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="8" stroke="#1a1a1a" stroke-width="2"/>
+                        <path d="M12 7.5 V12 L15 14" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                    <h3>QuietTimer</h3>
+                  </div>
+                  <p>藏在屏幕顶部的极简专注计时小钟，去掉排行榜和连续打卡，只留一圈安静走完的暖黄呼吸线。</p>
+                  <p class="why-tag"><strong>为什么做它：</strong>好工具应该像一盏台灯，只在你需要时亮着，而不是拼命催促你。</p>
+                  <span class="go">了解 QuietTimer <span class="arr">→</span></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 03 -->
+          <div class="card-hitbox card-roll-hitbox stagger">
+            <div class="pcard" data-demo-active="true">
+              <span class="pnum" aria-hidden="true">03</span>
+              <div class="stage">
+                <div class="find-win">
+                  <div class="find-search">
+                    <span>⌕</span>
+                    <span class="find-typed">个人网站</span>
+                    <span class="find-kbd">⇧⌘F</span>
+                  </div>
+                  <div class="find-results">
+                    <div class="find-row hit">
+                      <span>✦ 2026-12 · 与工作无关的数字小屋</span>
+                      <code>关联 94%</code>
+                    </div>
+                    <div class="find-row">
+                      <span>2026-06 · 关于个人档案的随手记</span>
+                      <code>关联 82%</code>
+                    </div>
+                    <div class="find-row">
+                      <span>2026-03 · 黑客与画家读后摘录</span>
+                      <code>关联 76%</code>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="pinfo">
+                <button class="pinfo-main" type="button" onclick="openProjectDialog('p3')">
+                  <div class="ptitle">
+                    <span class="pbrand" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <circle cx="7" cy="8" r="3" stroke="#1a1a1a" stroke-width="2"/>
+                        <circle cx="17" cy="16" r="3" stroke="#1a1a1a" stroke-width="2"/>
+                        <circle cx="17" cy="7" r="2.2" fill="#ffe28a" stroke="#1a1a1a" stroke-width="1.8"/>
+                        <line x1="9.5" y1="9.8" x2="14.5" y2="14.2" stroke="#1a1a1a" stroke-width="1.8"/>
+                      </svg>
+                    </span>
+                    <h3>IdeaSeed</h3>
+                  </div>
+                  <p>用 AI 定期重读自己散落在不同月份的零碎想法与随手记，把隔着半年的念头重新连成线索。</p>
+                  <p class="why-tag"><strong>为什么做它：</strong>好奇半年前的自己和今天的自己，能聊出什么意料之外的话。</p>
+                  <span class="go">了解 IdeaSeed <span class="arr">→</span></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: 热爱 / SHELF (Exact oiloil.org .scard 2-Col Grid) -->
+        <div class="work-module" id="panel-shelf" role="tabpanel" hidden>
+          <div class="sgroup stagger">
+            <div class="glabel">书与影 <span class="gcount">04</span></div>
+            <div class="sgrid">
+              <div class="card-hitbox card-roll-hitbox">
+                <button class="scard" type="button" onclick="openShelfDialog('s1')">
+                  <span class="card-spotlight" aria-hidden="true"></span>
+                  <div class="stext">
+                    <div class="shead"><span class="sname">黑客与画家</span><span class="sopen" aria-hidden="true">↗</span></div>
+                    <p class="sdesc">写程序和画画一样，本质上是创造</p>
+                  </div>
+                  <div class="sillo" aria-hidden="true">
+                    <svg viewBox="0 0 160 160" fill="none">
+                      <rect x="34" y="34" width="88" height="104" rx="8" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="3"/>
+                      <rect x="34" y="34" width="16" height="104" rx="4" fill="#FFE28A" stroke="#1a1a1a" stroke-width="3"/>
+                      <line x1="64" y1="64" x2="106" y2="64" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/>
+                      <line x1="64" y1="80" x2="96" y2="80" stroke="#1a1a1a" stroke-opacity=".4" stroke-width="2.6" stroke-linecap="round"/>
+                      <circle cx="114" cy="116" r="14" fill="#FFE28A" stroke="#1a1a1a" stroke-width="2.6"/>
+                    </svg>
+                  </div>
+                </button>
+              </div>
+
+              <div class="card-hitbox card-roll-hitbox">
+                <button class="scard" type="button" onclick="openShelfDialog('s2')">
+                  <span class="card-spotlight" aria-hidden="true"></span>
+                  <div class="stext">
+                    <div class="shead"><span class="sname">完美的日子</span><span class="sopen" aria-hidden="true">↗</span></div>
+                    <p class="sdesc">在普通日常里抬头看树影晃动</p>
+                  </div>
+                  <div class="sillo" aria-hidden="true">
+                    <svg viewBox="0 0 160 160" fill="none">
+                      <rect x="26" y="48" width="108" height="72" rx="12" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="3"/>
+                      <circle cx="84" cy="84" r="22" fill="#FFE28A" stroke="#1a1a1a" stroke-width="3"/>
+                      <circle cx="84" cy="84" r="9" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="2.5"/>
+                      <rect x="40" y="38" width="22" height="10" rx="3" fill="#1a1a1a"/>
+                      <circle cx="46" cy="64" r="4" fill="#1a1a1a"/>
+                    </svg>
+                  </div>
+                </button>
+              </div>
+
+              <div class="card-hitbox card-roll-hitbox">
+                <button class="scard" type="button" onclick="openShelfDialog('s3')">
+                  <span class="card-spotlight" aria-hidden="true"></span>
+                  <div class="stext">
+                    <div class="shead"><span class="sname">瓦尔登湖</span><span class="sopen" aria-hidden="true">↗</span></div>
+                    <p class="sdesc">在喧嚣里练习过一种清醒简单的生活</p>
+                  </div>
+                  <div class="sillo" aria-hidden="true">
+                    <svg viewBox="0 0 160 160" fill="none">
+                      <circle cx="96" cy="54" r="20" fill="#FFE28A" stroke="#1a1a1a" stroke-width="2.6"/>
+                      <path d="M26 112 L68 58 L106 112 Z" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"/>
+                      <path d="M68 112 L100 74 L134 112 Z" fill="#F9F0D8" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"/>
+                      <path d="M24 126 Q80 118 136 126" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                </button>
+              </div>
+
+              <div class="card-hitbox card-roll-hitbox">
+                <button class="scard" type="button" onclick="openShelfDialog('s4')">
+                  <span class="card-spotlight" aria-hidden="true"></span>
+                  <div class="stext">
+                    <div class="shead"><span class="sname">白日梦想家</span><span class="sopen" aria-hidden="true">↗</span></div>
+                    <p class="sdesc">把脑海里的念头变成能握在手里的作品</p>
+                  </div>
+                  <div class="sillo" aria-hidden="true">
+                    <svg viewBox="0 0 160 160" fill="none">
+                      <path d="M30 92 L126 44 L98 118 L76 94 Z" fill="#FFE28A" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"/>
+                      <line x1="126" y1="44" x2="76" y2="94" stroke="#1a1a1a" stroke-width="2.4"/>
+                      <path d="M24 124 Q50 112 66 116" stroke="#1a1a1a" stroke-dasharray="5 5" stroke-width="2.4" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sgroup stagger">
+            <div class="glabel">好物与片语 <span class="gcount">02</span></div>
+            <div class="sgrid">
+              <div class="card-hitbox card-roll-hitbox">
+                <button class="scard" type="button" onclick="openShelfDialog('s5')">
+                  <span class="card-spotlight" aria-hidden="true"></span>
+                  <div class="stext">
+                    <div class="shead"><span class="sname">Markdown</span><span class="sopen" aria-hidden="true">↗</span></div>
+                    <p class="sdesc">放十年依然能打开的纯文本母本</p>
+                  </div>
+                  <div class="sillo" aria-hidden="true">
+                    <svg viewBox="0 0 160 160" fill="none">
+                      <rect x="28" y="42" width="104" height="78" rx="12" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="3"/>
+                      <rect x="40" y="54" width="38" height="16" rx="5" fill="#FFE28A" stroke="#1a1a1a" stroke-width="2"/>
+                      <text x="59" y="66" text-anchor="middle" fill="#1a1a1a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">.MD</text>
+                      <line x1="42" y1="86" x2="116" y2="86" stroke="#1a1a1a" stroke-width="2.8" stroke-linecap="round"/>
+                      <line x1="42" y1="100" x2="96" y2="100" stroke="#1a1a1a" stroke-opacity=".4" stroke-width="2.6" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                </button>
+              </div>
+
+              <div class="card-hitbox card-roll-hitbox">
+                <button class="scard" type="button" onclick="openShelfDialog('s6')">
+                  <span class="card-spotlight" aria-hidden="true"></span>
+                  <div class="stext">
+                    <div class="shead"><span class="sname">扉页摘录</span><span class="sopen" aria-hidden="true">↗</span></div>
+                    <p class="sdesc">“人不是靠头衔被记住的，而是靠热爱”</p>
+                  </div>
+                  <div class="sillo" aria-hidden="true">
+                    <svg viewBox="0 0 160 160" fill="none">
+                      <rect x="32" y="42" width="96" height="84" rx="10" fill="#FFE28A" stroke="#1a1a1a" stroke-width="3" transform="rotate(-3 80 84)"/>
+                      <text x="52" y="88" fill="#1a1a1a" font-family="Georgia, serif" font-size="48" font-weight="700">“</text>
+                      <line x1="56" y1="102" x2="108" y2="102" stroke="#1a1a1a" stroke-width="2.8" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: 文章 / ARTICLES (Exact 2-Col .acard with Generated Covers) -->
+        <div class="work-module" id="panel-articles" role="tabpanel" hidden>
+          <div class="alist stagger">
+            <div class="card-hitbox">
+              <button class="acard" type="button" onclick="openArticle('a1')">
+                <span class="acard-cover">
+                  <img src="./assets/covers/cover-independent-space.jpg" alt="为什么我想建一个与工作无关的个人网站" loading="lazy" />
+                </span>
+                <span class="acard-info">
+                  <span class="acard-date">2026.12.29</span>
+                  <span class="acard-title">为什么我想建一个与工作无关的个人网站</span>
+                  <span class="acard-excerpt">我希望很多年以后有人走进来时，看到的是一位活生生、有体温的普通人，而不是某家公司的职员。</span>
+                </span>
+              </button>
+            </div>
+
+            <div class="card-hitbox">
+              <button class="acard" type="button" onclick="openArticle('a2')">
+                <span class="acard-cover">
+                  <img src="./assets/covers/cover-vibe-coding.jpg" alt="用 Vibe Coding 做小工具之后，我对创造改观了" loading="lazy" />
+                </span>
+                <span class="acard-info">
+                  <span class="acard-date">2026.12.18</span>
+                  <span class="acard-title">用 Vibe Coding 做小工具之后，我对“创造”改观了</span>
+                  <span class="acard-excerpt">当实现代码的门槛降到极低，千篇一律的模板不再稀奇，诚实的表达和克制的审美才成了真正的辨识度。</span>
+                </span>
+              </button>
+            </div>
+
+            <div class="card-hitbox">
+              <button class="acard" type="button" onclick="openArticle('a3')">
+                <span class="acard-cover">
+                  <img src="./assets/covers/cover-plain-text.svg" alt="为什么坚持把个人网站做成永久 Markdown 母本" loading="lazy" />
+                </span>
+                <span class="acard-info">
+                  <span class="acard-date">2026.11.30</span>
+                  <span class="acard-title">为什么坚持把个人网站做成“永久 Markdown 母本”</span>
+                  <span class="acard-excerpt">公众号与抖音用来与世界相遇，而自己 Git 仓库里的纯文本文件夹，才能安安稳稳陪你走过十年。</span>
+                </span>
+              </button>
+            </div>
+
+            <div class="card-hitbox">
+              <button class="acard" type="button" onclick="openArticle('a4')">
+                <span class="acard-cover">
+                  <img src="./assets/covers/cover-now-notes.svg" alt="2026 年冬：给未来的自己留一份时间胶囊" loading="lazy" />
+                </span>
+                <span class="acard-info">
+                  <span class="acard-date">2026.11.12</span>
+                  <span class="acard-title">2026 年冬：给未来的自己留一份时间胶囊</span>
+                  <span class="acard-excerpt">记下此刻正在折腾的几个小项目、筹备自媒体的初心，以及那些不想被忙碌冲淡的微小快乐。</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: 关于我 / ME & TIMELINE (Exact oiloil.org .me-panel) -->
+        <div class="work-module me-panel" id="panel-me" role="tabpanel" hidden>
+          <div class="me-intro stagger">
+            <div class="me-summary">
+              <span class="me-kicker">XIAOXIAO / PERSONAL ARCHIVE</span>
+              <p>你好，我是肖潇（Xiaoxiao），一名业余折腾东西的个人开发者。这里完全不放本职工作与公司履历——你可以把它理解成一座提前写好的个人数字档案：<mark>这是我自己，而不是某公司的员工。</mark></p>
+              <p>目前不打算营利，也不追逐短期流量。我做过的小项目、写下的长短文字、喜欢的书影音，都会按自己的节奏慢慢收进这里。</p>
+              <div class="me-tags" aria-label="个人标签">
+                <span>Indie Dev</span>
+                <span>Non-Profit</span>
+                <span>Vibe Coding</span>
+                <span>Markdown Archive</span>
+                <span>Build in Public</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="experience stagger">
+            <div class="me-section-head">
+              <span>此刻与轨迹 / NOW & TIMELINE</span>
+              <span>按自己的节奏生长</span>
+            </div>
+            <div class="experience-list">
+              <div class="card-hitbox card-roll-hitbox">
+                <article class="experience-card">
+                  <span class="card-spotlight" aria-hidden="true"></span>
+                  <span class="experience-no" aria-hidden="true">01</span>
+                  <div class="experience-copy">
+                    <span class="experience-status"><i></i>此刻 · 2026.12</span>
+                    <h3>建起永久数字小屋</h3>
+                    <p>从 0 到 1 搭建属于自己的个人网站，并作为所有文字与项目的永久 Markdown 母本。</p>
+                  </div>
+                  <div class="experience-art" aria-hidden="true">
+                    <svg viewBox="0 0 180 150" fill="none">
+                      <path d="M40 76 L90 36 L140 76 L140 124 L40 124 Z" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"/>
+                      <rect x="76" y="88" width="28" height="36" rx="4" fill="#FFE28A" stroke="#1a1a1a" stroke-width="2.6"/>
+                      <circle cx="134" cy="40" r="14" fill="#FFE28A" stroke="#1a1a1a" stroke-width="2.6"/>
+                    </svg>
+                  </div>
+                  <button class="experience-arrow" type="button" onclick="switchTab('articles')" aria-label="阅读建站随笔">↗</button>
+                </article>
+              </div>
+
+              <div class="card-hitbox card-roll-hitbox">
+                <article class="experience-card">
+                  <span class="card-spotlight" aria-hidden="true"></span>
+                  <span class="experience-no" aria-hidden="true">02</span>
+                  <div class="experience-copy">
+                    <span class="experience-status">筹备中 · 2026 冬</span>
+                    <h3>公众号 & 抖音启程</h3>
+                    <p>准备把平时折腾小项目、学 AI 编程和独立思考的过程，坦诚地分享给更多同频的朋友。</p>
+                  </div>
+                  <div class="experience-art" aria-hidden="true">
+                    <svg viewBox="0 0 180 150" fill="none">
+                      <rect x="34" y="34" width="76" height="84" rx="12" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="3"/>
+                      <rect x="74" y="50" width="72" height="72" rx="14" fill="#FFE28A" stroke="#1a1a1a" stroke-width="3"/>
+                      <polygon points="102,74 122,86 102,98" fill="#1a1a1a"/>
+                    </svg>
+                  </div>
+                  <button class="experience-arrow" type="button" onclick="openSocialDialog('wechat')" aria-label="查看通道">↗</button>
+                </article>
+              </div>
+
+              <div class="card-hitbox card-roll-hitbox">
+                <article class="experience-card">
+                  <span class="card-spotlight" aria-hidden="true"></span>
+                  <span class="experience-no" aria-hidden="true">03</span>
+                  <div class="experience-copy">
+                    <span class="experience-status">2026 下半年</span>
+                    <h3>第一批独立小项目</h3>
+                    <p>不再只为了工作需求文档写代码，开始亲手做几个解决自己真实小痛点的自用工具。</p>
+                  </div>
+                  <div class="experience-art" aria-hidden="true">
+                    <svg viewBox="0 0 180 150" fill="none">
+                      <rect x="34" y="42" width="112" height="76" rx="12" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="3"/>
+                      <rect x="46" y="56" width="38" height="24" rx="6" fill="#FFE28A" stroke="#1a1a1a" stroke-width="2.4"/>
+                      <line x1="94" y1="64" x2="132" y2="64" stroke="#1a1a1a" stroke-width="2.8" stroke-linecap="round"/>
+                      <line x1="94" y1="76" x2="122" y2="76" stroke="#1a1a1a" stroke-opacity=".4" stroke-width="2.6" stroke-linecap="round"/>
+                      <line x1="46" y1="98" x2="132" y2="98" stroke="#1a1a1a" stroke-opacity=".3" stroke-width="2.6" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <button class="experience-arrow" type="button" onclick="switchTab('products')" aria-label="查看造物">↗</button>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: 留言 / GUESTBOOK (Exact oiloil.org Consulting Card Craft, Non-Profit) -->
+        <div class="work-module" id="panel-guestbook" role="tabpanel" hidden>
+          <div class="service-list stagger">
+            <div class="card-hitbox card-roll-hitbox">
+              <div class="service-card" onclick="document.getElementById('gbText').focus()">
+                <span class="card-spotlight" aria-hidden="true"></span>
+                <span class="experience-no" aria-hidden="true">01</span>
+                <div class="srv-copy">
+                  <span class="srv-eyebrow">GUESTBOOK / 访客留言本</span>
+                  <strong class="srv-title">留一句话再走</strong>
+                  <span class="srv-summary">哪怕只是路过，也欢迎在下面写一句打招呼的话——我想安静看看来过的人留下的脚印。</span>
+                  <span class="srv-meta">正式版接入 Giscus · 零服务器维护 · 永久保存</span>
+                </div>
+                <div class="experience-art" aria-hidden="true">
+                  <svg viewBox="0 0 180 150" fill="none">
+                    <rect x="34" y="34" width="112" height="82" rx="14" fill="#FFE28A" stroke="#1a1a1a" stroke-width="3"/>
+                    <path d="M58 116 L54 134 L78 116" fill="#FFE28A" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"/>
+                    <line x1="56" y1="64" x2="124" y2="64" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="56" y1="84" x2="104" y2="84" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <span class="srv-open" aria-hidden="true">↓</span>
+              </div>
+            </div>
+
+            <div class="card-hitbox card-roll-hitbox">
+              <button class="service-card" type="button" onclick="openSocialDialog('wechat')">
+                <span class="card-spotlight" aria-hidden="true"></span>
+                <span class="experience-no" aria-hidden="true">02</span>
+                <div class="srv-copy">
+                  <span class="srv-eyebrow">CHANNELS / 公众号与抖音</span>
+                  <strong class="srv-title">同步更新通道</strong>
+                  <span class="srv-summary">这里存着完整原稿，公众号和抖音用来和更多路过的人相遇。</span>
+                  <span class="srv-meta">个人自媒体 · 正在筹备第一批内容</span>
+                </div>
+                <div class="experience-art" aria-hidden="true">
+                  <svg viewBox="0 0 180 150" fill="none">
+                    <rect x="42" y="30" width="96" height="96" rx="16" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="3"/>
+                    <rect x="60" y="48" width="22" height="22" rx="4" fill="#FFE28A" stroke="#1a1a1a" stroke-width="2.4"/>
+                    <rect x="98" y="48" width="22" height="22" rx="4" fill="#1a1a1a"/>
+                    <rect x="60" y="86" width="22" height="22" rx="4" fill="#1a1a1a"/>
+                    <rect x="98" y="86" width="22" height="22" rx="4" fill="#FFE28A" stroke="#1a1a1a" stroke-width="2.4"/>
+                  </svg>
+                </div>
+                <span class="srv-pill">筹备中</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="gb-feed stagger">
+            <form class="gb-inline-form" id="gbForm">
+              <input class="gb-in" id="gbName" placeholder="你的称呼（选填）" style="max-width: 200px;" />
+              <input class="gb-in" id="gbText" placeholder="来过的话，随便写一句吧……（本地试写预览）" required />
+              <button class="gb-submit" type="submit">贴上留言</button>
+            </form>
+            <div class="gb-notes" id="gbNotes">
+              <div class="gb-note">
+                <div class="gb-note-top"><strong>路过的朋友</strong><span>2026.12.29</span></div>
+                <div>这就是视频里那种一眼难忘的感觉！网格、暖黄高光和小狗互动太对味了。</div>
+              </div>
+              <div class="gb-note">
+                <div class="gb-note-top"><strong>同频开发者</strong><span>2026.12.29</span></div>
+                <div>很喜欢“这是我自己，而不是某公司的员工”，祝这个小屋长久生长。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================
+           CONTACT SECTION (Section 02 — Exact oiloil.org)
+           ===================================== -->
+      <section class="contact" id="contact-section">
+        <div class="ghost reel-number" aria-hidden="true">
+          <span class="reel-digit"><span>0</span></span>
+          <span class="reel-digit"><span>2</span></span>
+        </div>
+        <div class="wordmark" aria-hidden="true">xiaoxiao</div>
+        <h2 class="label rev">联系 / Elsewhere</h2>
+
+        <div class="socials">
+          <a class="social rev" href="https://github.com/xiao1874" target="_blank" rel="noopener noreferrer">
+            <span class="s-ico">
+              <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            </span>
+            <span class="s-idx">01</span>
+            <span class="s-name">GitHub</span>
+            <span class="s-val">@xiao1874</span>
+            <span class="s-arr">→</span>
+          </a>
+
+          <button class="social rev" type="button" onclick="openSocialDialog('wechat')">
+            <span class="s-ico">
+              <svg viewBox="0 0 24 24"><path d="M9.5 4C5.36 4 2 6.84 2 10.35c0 2.02 1.12 3.82 2.86 4.98L4.1 18l2.9-1.45c.78.22 1.62.35 2.5.35.33 0 .65-.02.97-.06-.22-.6-.34-1.25-.34-1.92 0-3.25 3.04-5.88 6.8-5.88.24 0 .48.01.72.04C16.98 6.13 13.59 4 9.5 4Zm7.43 6.22c-3.13 0-5.68 2.13-5.68 4.76s2.55 4.76 5.68 4.76c.66 0 1.3-.1 1.89-.28L21 20.6l-.58-2.06c1.33-.89 2.19-2.25 2.19-3.56 0-2.63-2.55-4.76-5.68-4.76Z"/></svg>
+            </span>
+            <span class="s-idx">02</span>
+            <span class="s-name">公众号</span>
+            <span class="s-val">个人思考与折腾记录（筹备中 · 点此看预留卡）</span>
+            <span class="s-arr">→</span>
+          </button>
+
+          <button class="social rev" type="button" onclick="openSocialDialog('douyin')">
+            <span class="s-ico">
+              <svg viewBox="0 0 24 24"><path d="M15.2 3.2c.4 2.7 2 4.3 4.6 4.7v3.2a10 10 0 0 1-4.5-1.4v6.1a6.1 6.1 0 1 1-5.4-6.1v3.3a2.9 2.9 0 1 0 2.2 2.8V3.2h3.1Z"/></svg>
+            </span>
+            <span class="s-idx">03</span>
+            <span class="s-name">抖音</span>
+            <span class="s-val">个人开发者的日常切片（筹备中 · 点此看预留卡）</span>
+            <span class="s-arr">→</span>
+          </button>
+
+          <button class="social rev" type="button" onclick="copyEmail()">
+            <span class="s-ico">
+              <svg viewBox="0 0 24 24"><path d="M2 4.5h20v15H2v-15Zm1.6 1.1 8.4 6.3 8.4-6.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="s-idx">04</span>
+            <span class="s-name">Email</span>
+            <span class="s-val">hello@xiaoxiao.dev（隔离邮箱占位 · 点击复制）</span>
+            <span class="s-arr">→</span>
+          </button>
+
+          <button class="social rev" type="button" onclick="toast('正式版自动生成 /rss.xml 永久订阅源')">
+            <span class="s-ico">
+              <svg viewBox="0 0 24 24"><circle cx="6.2" cy="17.8" r="2.2"/><path d="M4 11a9 9 0 0 1 9 9M4 5a15 15 0 0 1 15 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </span>
+            <span class="s-idx">05</span>
+            <span class="s-name">RSS</span>
+            <span class="s-val">/rss.xml · 纯文本永久母本订阅</span>
+            <span class="s-arr">→</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Xiaoxiao®</span>
+      <span>个人数字档案 · 非营利永久母本</span>
+    </footer>
+  </div>
+
+  <!-- Module Visibility Switch Popover -->
+  <div class="mod-pop" id="modPop">
+    <h4>板块按需亮灯</h4>
+    <p>正式版在配置文件改 true/false，没写完的板块可先隐藏。</p>
+    <label class="mod-row"><span>造物 / Projects</span><input type="checkbox" checked data-m="products" /></label>
+    <label class="mod-row"><span>热爱 / Shelf</span><input type="checkbox" checked data-m="shelf" /></label>
+    <label class="mod-row"><span>文章 / Writing</span><input type="checkbox" checked data-m="articles" /></label>
+    <label class="mod-row"><span>关于我 / About</span><input type="checkbox" checked data-m="me" /></label>
+    <label class="mod-row"><span>留言 / Guestbook</span><input type="checkbox" checked data-m="guestbook" /></label>
+  </div>
+
+  <!-- Immersive Dialog (Article Reader / Project Story / QR Channel) -->
+  <div class="dialog-backdrop" id="dialogBackdrop" onclick="if(event.target===this) closeDialog()">
+    <div class="dialog-box">
+      <div class="dialog-header">
+        <span id="dialogTag">ARCHIVE</span>
+        <button class="dialog-close" type="button" onclick="closeDialog()" aria-label="关闭">×</button>
+      </div>
+      <div class="dialog-scroll" id="dialogBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =================================================
+       1. CURTAIN SITE LOADER (Exact oiloil.org Timing)
+       ================================================= */
+    const loader = document.getElementById('siteLoader');
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        loader.classList.add('is-exiting');
+        document.documentElement.classList.remove('is-booting');
+        setTimeout(() => loader.remove(), 650);
+      }, 480);
+    });
+
+    /* =================================================
+       2. CUSTOM PRECISION CURSOR (Arrow -> Yellow Ring)
+       ================================================= */
+    const finePointer = matchMedia('(pointer: fine)').matches;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cursorFx = document.getElementById('cursorFx');
+
+    if (finePointer && !reducedMotion && cursorFx) {
+      document.documentElement.classList.add('has-cursor-fx');
+      let shown = false, isText = false, isLink = false;
+      addEventListener('pointermove', (e) => {
+        cursorFx.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+        if (!shown) { shown = true; cursorFx.classList.add('on'); }
+      }, { passive: true });
+      addEventListener('pointerover', (e) => {
+        const el = e.target;
+        if (!(el instanceof Element)) return;
+        const txt = !!el.closest('input, textarea, [contenteditable="true"]');
+        const lnk = !txt && !!el.closest('a, button, [role="button"], label, .hero-mascot-motion, .service-card');
+        if (txt !== isText || lnk !== isLink) {
+          isText = txt; isLink = lnk;
+          cursorFx.classList.toggle('is-text', txt);
+          cursorFx.classList.toggle('is-link', lnk);
+        }
+      }, { passive: true });
+      document.documentElement.addEventListener('mouseleave', () => {
+        shown = false; cursorFx.classList.remove('on', 'is-link', 'is-text');
+      });
+    }
+
+    /* =================================================
+       3. HERO EYE TRACKING + SPRING PUPPY HEAD + CLICK WHISPER
+       ================================================= */
+    const heroIllo = document.getElementById('heroIllo');
+    const dogHeadGroup = document.getElementById('dogHeadGroup');
+    const dogFaceShift = document.getElementById('dogFaceShift');
+    const mascotBox = document.getElementById('mascotBox');
+    const heroWhisper = document.getElementById('heroWhisper');
+
+    let targetEyeX = 0, targetEyeY = 0, curEyeX = 0, curEyeY = 0;
+    let targetDogRot = 0, curDogRot = 0, targetFaceX = 0, curFaceX = 0, targetFaceY = 0, curFaceY = 0;
+
+    addEventListener('pointermove', (e) => {
+      if (!heroIllo) return;
+      const r = heroIllo.getBoundingClientRect();
+      if (r.bottom < -120 || r.top > innerHeight + 120) return;
+      const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1));
+      const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / Math.max(1, r.height)) * 2 - 1));
+      targetEyeX = nx * 3.2;
+      targetEyeY = ny * 2.4;
+
+      const dogCx = r.left + r.width * 0.74;
+      const dogCy = r.top + r.height * 0.68;
+      const dx = Math.max(-1, Math.min(1, (e.clientX - dogCx) / 360));
+      const dy = Math.max(-1, Math.min(1, (e.clientY - dogCy) / 300));
+      targetDogRot = dx * 9;
+      targetFaceX = dx * 4.5;
+      targetFaceY = dy * 3.0;
+    }, { passive: true });
+
+    const whispers = [
+      '这是我自己，而不是某公司的员工。',
+      '谢谢你逛进这个安静的小屋。',
+      '正在用纯文本记录时间，慢慢造点小东西。',
+      '愿你今天也平安顺遂。'
+    ];
+    let wIdx = 0, wTimer;
+    mascotBox.addEventListener('click', () => {
+      heroWhisper.textContent = whispers[wIdx++ % whispers.length];
+      heroWhisper.classList.add('show');
+      mascotBox.classList.add('happy');
+      clearTimeout(wTimer);
+      wTimer = setTimeout(() => {
+        heroWhisper.classList.remove('show');
+        mascotBox.classList.remove('happy');
+      }, 2600);
+    });
+
+    /* =================================================
+       4. CARD WARM-YELLOW SPOTLIGHT TRACKING
+       ================================================= */
+    document.querySelectorAll('.scard, .experience-card, .service-card').forEach(card => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--spot-x', (e.clientX - r.left).toFixed(1) + 'px');
+        card.style.setProperty('--spot-y', (e.clientY - r.top).toFixed(1) + 'px');
+      }, { passive: true });
+    });
+
+    /* =================================================
+       5. SCROLL PROGRESS RAIL + BLOB PARALLAX + 3D ROLL BANDS
+       ================================================= */
+    const barEl = document.getElementById('bar');
+    const numEl = document.getElementById('progressNum');
+    const blobField = document.getElementById('blobField');
+    let lastPct = '00', lastFlip = 0;
+
+    const rollTargets = Array.from(document.querySelectorAll('.hero, .tabs, .card-roll-hitbox, .me-intro, .contact, .col > footer'));
+    rollTargets.forEach(el => el.classList.add('roll-band'));
+
+    function rafLoop(ts) {
+      // Smooth eye & dog damping
+      curEyeX += (targetEyeX - curEyeX) * 0.14;
+      curEyeY += (targetEyeY - curEyeY) * 0.14;
+      document.documentElement.style.setProperty('--eye-x', curEyeX.toFixed(2) + 'px');
+      document.documentElement.style.setProperty('--eye-y', curEyeY.toFixed(2) + 'px');
+
+      curDogRot += (targetDogRot - curDogRot) * 0.1;
+      curFaceX += (targetFaceX - curFaceX) * 0.12;
+      curFaceY += (targetFaceY - curFaceY) * 0.12;
+      if (dogHeadGroup) dogHeadGroup.setAttribute('transform', `rotate(${curDogRot.toFixed(2)} 222 262)`);
+      if (dogFaceShift) dogFaceShift.setAttribute('transform', `translate(${curFaceX.toFixed(2)} ${curFaceY.toFixed(2)})`);
+
+      // Scroll progress & blob parallax
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      const ratio = Math.max(0, Math.min(1, scrollY / maxScroll));
+      if (barEl) barEl.style.transform = `scaleY(${ratio.toFixed(4)})`;
+      if (blobField && innerWidth > 760) {
+        blobField.style.transform = `translate3d(0, ${(-ratio * 120).toFixed(1)}px, 0)`;
+      }
+      const pct = String(Math.round(ratio * 100)).padStart(2, '0');
+      if (pct !== lastPct && numEl) {
+        lastPct = pct;
+        numEl.textContent = pct;
+        if (!reducedMotion && ts - lastFlip > 110) {
+          lastFlip = ts;
+          numEl.animate([
+            { opacity: .3, transform: 'translate3d(0, 55%, 0) rotateX(-32deg)' },
+            { opacity: 1, transform: 'translate3d(0, 0, 0) rotateX(0deg)' }
+          ], { duration: 240, easing: 'cubic-bezier(.19,1,.22,1)' });
+        }
+      }
+
+      // Subtle 3D roll-band tilt on viewport edges
+      if (!reducedMotion) {
+        const vh = innerHeight;
+        for (const el of rollTargets) {
+          if (el.offsetParent === null) continue;
+          const r = el.getBoundingClientRect();
+          if (r.bottom < -60 || r.top > vh + 60) continue;
+          const center = (r.top + r.height * 0.5) / vh;
+          const dist = Math.max(-1, Math.min(1, (center - 0.5) * 1.4));
+          const angle = Math.abs(dist) > 0.72 ? (dist > 0 ? -4.5 : 4.5) * ((Math.abs(dist) - 0.72) / 0.28) : 0;
+          el.style.setProperty('--roll-angle', angle.toFixed(2) + 'deg');
+        }
+      }
+      requestAnimationFrame(rafLoop);
+    }
+    requestAnimationFrame(rafLoop);
+
+    /* =================================================
+       6. REVEAL & REEL NUMBERS & DEMO PLAY/PAUSE OBSERVER
+       ================================================= */
+    const revObserver = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.classList.add('on');
+          revObserver.unobserve(e.target);
+        }
+      }
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.rev, .reel-number').forEach(el => revObserver.observe(el));
+
+    const demoObserver = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        e.target.setAttribute('data-demo-active', e.isIntersecting ? 'true' : 'false');
+      }
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.pcard').forEach(c => demoObserver.observe(c));
+
+    /* =================================================
+       7. TABS + MODULE VISIBILITY SWITCH + LANG TOGGLE
+       ================================================= */
+    const tabBtns = document.querySelectorAll('.tab');
+    const workPanels = document.querySelectorAll('.work-module');
+
+    function switchTab(id) {
+      tabBtns.forEach(b => {
+        const active = b.dataset.tab === id;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      workPanels.forEach(p => {
+        const show = p.id === 'panel-' + id;
+        p.hidden = !show;
+        if (show) {
+          p.classList.remove('panel-enter');
+          void p.offsetWidth;
+          p.classList.add('panel-enter');
+        }
+      });
+    }
+    tabBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    // Module Visibility Switch
+    const modBtn = document.getElementById('modToggleBtn');
+    const modPop = document.getElementById('modPop');
+    modBtn.addEventListener('click', (e) => { e.stopPropagation(); modPop.classList.toggle('open'); });
+    document.addEventListener('click', (e) => { if (!modPop.contains(e.target) && e.target !== modBtn) modPop.classList.remove('open'); });
+    modPop.querySelectorAll('input[data-m]').forEach(chk => {
+      chk.addEventListener('change', () => {
+        if (modPop.querySelectorAll('input:checked').length === 0) { chk.checked = true; toast('至少保留一个板块'); return; }
+        const btn = document.querySelector(`.tab[data-tab="${chk.dataset.m}"]`);
+        btn.classList.toggle('hidden-mod', !chk.checked);
+        if (!chk.checked && btn.classList.contains('active')) {
+          const first = document.querySelector('.tab:not(.hidden-mod)');
+          if (first) switchTab(first.dataset.tab);
+        }
+      });
+    });
+
+    // Simple ZH / EN Language Switch
+    const i18n = {
+      zh: { zhName: '肖 潇', enRole: 'INDIE DEVELOPER / BUILDER', scrollHint: '↓ 往下滑', tab1: '造物', tab2: '热爱', tab3: '文章', tab4: '关于我', tab5: '留言' },
+      en: { zhName: 'X I A O X I A O', enRole: 'INDIE DEVELOPER · ARCHIVE', scrollHint: '↓ SCROLL DOWN', tab1: 'Projects', tab2: 'Shelf', tab3: 'Writing', tab4: 'About', tab5: 'Guestbook' }
+    };
+    document.querySelectorAll('.lang-switch button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.lang;
+        document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+        document.querySelectorAll('.lang-switch button').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.dataset.i18n;
+          if (i18n[lang][k]) el.textContent = i18n[lang][k];
+        });
+      });
+    });
+
+    /* =================================================
+       8. GUESTBOOK LOCAL INTERACTIVE PREVIEW
+       ================================================= */
+    document.getElementById('gbForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('gbName').value.trim() || '路过的朋友';
+      const text = document.getElementById('gbText').value.trim();
+      if (!text) return;
+      const item = document.createElement('div');
+      item.className = 'gb-note';
+      const today = new Date().toISOString().slice(0, 10).replace(/-/g, '.');
+      item.innerHTML = `<div class="gb-note-top"><strong></strong><span>${today} · 本地试写</span></div><div></div>`;
+      item.querySelector('strong').textContent = name;
+      item.lastElementChild.textContent = text;
+      document.getElementById('gbNotes').prepend(item);
+      document.getElementById('gbText').value = '';
+      toast('已留下你的脚印（正式版接入 Giscus 永久保存）');
+    });
+
+    /* =================================================
+       9. IMMERSIVE DIALOGS (Articles, Projects, Shelf, Social QR)
+       ================================================= */
+    const backdrop = document.getElementById('dialogBackdrop');
+    const dialogTag = document.getElementById('dialogTag');
+    const dialogBody = document.getElementById('dialogBody');
+
+    const articles = {
+      a1: {
+        date: '2026.12.29',
+        title: '为什么我想建一个与工作无关的个人网站',
+        cover: './assets/covers/cover-independent-space.jpg',
+        md: '# 为什么我想建一个与工作无关的个人网站\n\n我希望很多年以后有人走进来时，看到的是一个活生生的人，而不是某家公司的职员。',
+        html: `
+          <p>在社交媒体上待得越久，越容易产生一种错觉：好像你是什么人，取决于你在哪家公司、挂着什么头衔、或者某个平台今天给了你多少曝光。</p>
+          <p>但安静下来想一想，工作只是生活里的一段合作关系，并不是一个人的全部。如果很多年以后、甚至在我离开这个世界之后，有人偶然推开这扇门，我不想留给他们认识我的线索只剩下一份干巴巴的履历。</p>
+          <blockquote><p>我想有一个安静的地方，单纯用来说明：“这是我自己，而不是某公司的员工。”</p></blockquote>
+          <h2>这个网站会放什么</h2>
+          <p>它会放我业余折腾出来的小项目——哪怕很小、很粗糙，但每个背后都有我当初“为什么想做它”的真实念头；也会放我的文字、看过的书和电影，以及正在筹备的公众号和抖音入口。</p>
+          <p>所有文字都会以最朴素的 Markdown 存在我自己的代码仓库里。不追流量，不急着变现，只要我还在好奇，它就会慢慢生长下去。</p>
+        `
+      },
+      a2: {
+        date: '2026.12.18',
+        title: '用 Vibe Coding 做小工具之后，我对“创造”改观了',
+        cover: './assets/covers/cover-vibe-coding.jpg',
+        md: '# 用 Vibe Coding 做小工具之后，我对“创造”改观了\n\n当实现成本骤降，诚实和审美反而变得最贵。',
+        html: `
+          <p>以前总觉得“亲手做一个有设计感的网站或工具”门槛极高，光是搭环境、调动画就能劝退一半热情。</p>
+          <p>当 AI 把繁琐的实现细节接过去之后，我突然发现：最难的部分回到了“人”本身——你究竟想表达什么？你的审美是什么？你对什么问题有真切的感受？</p>
+          <blockquote><p>代码越来越便宜的时代，千篇一律的模板最廉价，真诚的个人印记最珍贵。</p></blockquote>
+        `
+      },
+      a3: {
+        date: '2026.11.30',
+        title: '为什么坚持把个人网站做成“永久 Markdown 母本”',
+        cover: './assets/covers/cover-plain-text.svg',
+        md: '# 为什么坚持把个人网站做成“永久 Markdown 母本”\n\n平台用来相遇，纯文本用来安放记忆。',
+        html: `
+          <p>十年前发在旧博客和各种平台里的文字，现在还有多少能打开？</p>
+          <p>公众号和抖音是连接外界的窗口，而存放在自己 Git 仓库里的纯文本 Markdown，才是永远属于自己、放十年都不会坏的原稿。</p>
+        `
+      },
+      a4: {
+        date: '2026.11.12',
+        title: '2026 年冬：给未来的自己留一份时间胶囊',
+        cover: './assets/covers/cover-now-notes.svg',
+        md: '# 2026 年冬：给未来的自己留一份时间胶囊\n\n记下此刻的几个小项目与初心。',
+        html: `
+          <p>记下此刻的状态：正在搭自己的个人网站，手头有几个还在慢慢打磨的小项目，也在筹备公众号与抖音的第一批内容。</p>
+          <p>希望几年后回来翻开这一页，依然记得此刻这份纯粹的折腾劲儿。</p>
+        `
+      }
+    };
+
+    function openArticle(id) {
+      const a = articles[id]; if (!a) return;
+      dialogTag.textContent = 'ARTICLE / 永久 MARKDOWN 母本';
+      dialogBody.innerHTML = `
+        <div class="article-meta">
+          <span class="article-date">${a.date}</span>
+          <button class="article-copy" type="button" id="copyMdBtn">复制 Markdown</button>
+        </div>
+        <h2 class="article-title">${a.title}</h2>
+        <div class="article-cover"><img src="${a.cover}" alt="${a.title}" /></div>
+        <div class="article-body">${a.html}</div>
+        <div class="article-end" style="margin-top:32px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <span style="font-size:13px;color:var(--t3);">正式版此处自动挂载 Giscus 文章评论区</span>
+          <button class="article-copy" type="button" onclick="closeDialog();switchTab('guestbook')">去角落留言本 →</button>
+        </div>
+      `;
+      document.getElementById('copyMdBtn').addEventListener('click', () => {
+        if (navigator.clipboard) navigator.clipboard.writeText(a.md).catch(() => {});
+        toast('已复制文章 Markdown 原文');
+      });
+      backdrop.classList.add('open');
+    }
+
+    const projects = {
+      p1: { title: 'ClipNote · 拾光剪藏', meta: '01 / 自用运行中 · 示例造物记', body: '<p>把打动自己的网页与碎片摘录一键整理为干净的本地 Markdown 文件，零云端锁定。</p><blockquote><p>为什么想做它：收藏夹永远只进不出。我想要一个十年后用记事本也能直接打开的记忆盒。</p></blockquote>' },
+      p2: { title: 'QuietTimer · 静默番茄钟', meta: '02 / 打磨中 · 示例造物记', body: '<p>藏在屏幕顶部的极简专注计时小钟，去掉打卡焦虑与排行榜，只留一圈安静走完的呼吸线。</p>' },
+      p3: { title: 'IdeaSeed · 想法星图', meta: '03 / AI 实验中 · 示例造物记', body: '<p>定期让 AI 帮忙重读自己散落在不同月份的旧笔记，把隔着半年的同类念头轻轻连在一起。</p>' }
+    };
+    function openProjectDialog(id) {
+      const p = projects[id]; if (!p) return;
+      dialogTag.textContent = 'PROJECT STORY / 造物记';
+      dialogBody.innerHTML = `
+        <div class="article-date" style="margin-bottom:10px;">${p.meta}</div>
+        <h2 class="article-title">${p.title}</h2>
+        <div class="article-body">${p.body}</div>
+      `;
+      backdrop.classList.add('open');
+    }
+
+    const shelfItems = {
+      s1: { title: '《黑客与画家》', meta: 'BOOK · 书架摘记', body: '<p>Paul Graham 的这本文集让我第一次意识到：写程序并不只是拧螺丝，它和画画、写作一样，本质上是在创造属于自己的作品。</p>' },
+      s2: { title: '《完美的日子》Perfect Days', meta: 'FILM · 影单摘记', body: '<p>不喧哗、不讨好，在日复一日的日常里依然抬头看阳光穿过树叶晃动（木漏日），这种平静和自洽让我记了很久。</p>' },
+      s3: { title: '《瓦尔登湖》', meta: 'BOOK · 书架摘记', body: '<p>每当被外界的焦虑和噪音裹挟时翻开几页，都会提醒自己过一种清醒、简约、忠于内心的生活。</p>' },
+      s4: { title: '《白日梦想家》', meta: 'FILM · 影单摘记', body: '<p>提醒自己不要只在脑海里构思，要把念头真正变成能握在手里的作品。</p>' },
+      s5: { title: '纯文本 Markdown + Git', meta: 'USES · 常用好物', body: '<p>试过各种花哨的云端笔记工具后，最后还是回到最朴素的本地文件夹与纯文本——放十年依然打得开。</p>' },
+      s6: { title: '抄在扉页的一句话', meta: 'QUOTE · 片语', body: '<blockquote><p>“人不是靠头衔被记住的，而是靠他热爱过什么、认真做过什么。”</p></blockquote>' }
+    };
+    function openShelfDialog(id) {
+      const s = shelfItems[id]; if (!s) return;
+      dialogTag.textContent = 'SHELF / 热爱切片';
+      dialogBody.innerHTML = `
+        <div class="article-date" style="margin-bottom:10px;">${s.meta}</div>
+        <h2 class="article-title">${s.title}</h2>
+        <div class="article-body">${s.body}</div>
+      `;
+      backdrop.classList.add('open');
+    }
+
+    function openSocialDialog(kind) {
+      const wx = kind === 'wechat';
+      dialogTag.textContent = wx ? 'WECHAT OA / 微信公众号' : 'DOUYIN / 抖音';
+      dialogBody.innerHTML = `
+        <div style="text-align:center;padding:12px 0;">
+          <div style="width:176px;height:176px;margin:0 auto 20px;border-radius:18px;border:1.5px dashed #ccc;background:var(--illo);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--t2);font-size:13px;">
+            <span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;padding:3px 8px;border-radius:6px;background:var(--hl);color:var(--ink);font-weight:700;">QR SLOT</span>
+            <span>${wx ? '公众号二维码预留位' : '抖音二维码预留位'}</span>
+          </div>
+          <h2 style="font-size:24px;font-weight:800;margin-bottom:10px;">${wx ? '个人公众号 · 筹备中' : '个人抖音 · 筹备中'}</h2>
+          <p style="color:var(--t2);max-width:380px;margin:0 auto;line-height:1.8;">
+            账号就绪后，只需把二维码图片放进 <code>assets/</code> 文件夹并在配置里填入链接，这里就会自动变成正式关注入口。
+          </p>
+        </div>
+      `;
+      backdrop.classList.add('open');
+    }
+
+    function closeDialog() { backdrop.classList.remove('open'); }
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDialog(); });
+
+    function copyEmail() {
+      if (navigator.clipboard) navigator.clipboard.writeText('hello@xiaoxiao.dev').catch(() => {});
+      toast('已复制隔离个人邮箱：hello@xiaoxiao.dev（占位）');
+    }
+
+    let toastTimer;
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+    }
+  </script>
+</body>
+</html>

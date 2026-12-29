@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <circle cx="2" cy="2" r="0.9" fill="#1a1a1a" fill-opacity="0.22"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="#FAF2DE"/>
+  <!-- Soft ground shadow -->
+  <ellipse cx="400" cy="348" rx="146" ry="18" fill="url(#ht)"/>
+  <!-- Back folder tab -->
+  <path d="M276 150 C276 138 284 130 296 130 L372 130 C382 130 390 138 396 148 L406 164 L506 164 C518 164 526 172 526 184 L526 322 C526 334 518 342 506 342 L296 342 C284 342 276 334 276 322 Z" fill="#FFFDF7" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Stacked archival Markdown sheets sticking out -->
+  <g transform="rotate(-4 400 220)">
+    <rect x="312" y="102" width="168" height="196" rx="8" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="2.6"/>
+    <rect x="312" y="102" width="22" height="196" rx="6" fill="url(#ht)"/>
+    <text x="346" y="142" fill="#1a1a1a" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700"># 2026.md</text>
+    <line x1="346" y1="162" x2="452" y2="162" stroke="#1a1a1a" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="346" y1="180" x2="438" y2="180" stroke="#1a1a1a" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="346" y1="198" x2="446" y2="198" stroke="#1a1a1a" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <!-- Warm butter-yellow bookmark ribbon -->
+  <path d="M446 92 L478 92 L478 212 L462 198 L446 212 Z" fill="#FFE28A" stroke="#1a1a1a" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- Front folder pocket -->
+  <path d="M266 204 C266 194 274 186 284 186 L516 186 C526 186 534 194 534 204 L524 328 C523 337 516 344 506 344 L294 344 C284 344 277 337 276 328 Z" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M270 204 L294 204 L294 342 L276 330 Z" fill="url(#ht)"/>
+  <!-- Label strip on folder -->
+  <rect x="338" y="246" width="124" height="36" rx="6" fill="#FFE28A" stroke="#1a1a1a" stroke-width="2.2"/>
+  <line x1="358" y1="264" x2="442" y2="264" stroke="#1a1a1a" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Vintage fountain pen nib resting on right -->
+  <g transform="translate(544, 242) rotate(26)">
+    <path d="M26 0 L48 52 L26 68 L4 52 Z" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="2.6" stroke-linejoin="round"/>
+    <line x1="26" y1="0" x2="26" y2="34" stroke="#1a1a1a" stroke-width="2.2"/>
+    <circle cx="26" cy="38" r="4.5" fill="#FFE28A" stroke="#1a1a1a" stroke-width="2"/>
+    <rect x="12" y="68" width="28" height="22" rx="4" fill="#1a1a1a"/>
+  </g>
+  <!-- Tiny editorial sparkles -->
+  <path d="M242 156 L247 167 L258 172 L247 177 L242 188 L237 177 L226 172 L237 167 Z" fill="#FFE28A" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="556" cy="144" r="5" fill="#FFE28A" stroke="#1a1a1a" stroke-width="2"/>
+</svg>
